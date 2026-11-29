@@ -3107,7 +3107,36 @@ flowchart TB
 - **Bicep module output**: Access using `<moduleName>.outputs.<outputName>` — no `.value` suffix needed in Bicep (typed value directly accessible)
 - **Bicep targetScope**: Omitting `targetScope` deploys to a resource group. The group name comes from `az deployment group create --resource-group rg-app`. With `targetScope = 'subscription'`, deploy with `az deployment sub create` and do not pass `--resource-group`
 - **Bicep module scope**: A module is another Bicep file called by the parent. With no `scope`, it deploys to the same place as the parent
-- **Bicep subscription file plus a resource group module**: Subscription-scoped `main.bicep` only creates the resource group. The storage account resource is in `storage.bicep`, and `scope: resourceGroup('rg-app')` places it in that group. One `az deployment sub create` deploys both
+- **Bicep subscription file plus a resource group module**: Subscription-scoped `main.bicep` only creates the resource group. The storage account resource is in `storage.bicep`, and `scope: resourceGroup('rg-app')` places it in that group. One `az deployment sub create` deploys both (do not pass `--resource-group`)
+
+`main.bicep`:
+```bicep
+targetScope = 'subscription'
+
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  name: 'rg-app'
+  location: 'koreacentral'
+}
+
+module storage 'storage.bicep' = {
+  name: 'storageDeploy'
+  scope: resourceGroup('rg-app')
+  dependsOn: [rg]
+}
+```
+
+`storage.bicep`:
+```bicep
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: 'stexam001'
+  location: 'koreacentral'
+  sku: { name: 'Standard_LRS' }
+  kind: 'StorageV2'
+}
+```
+
+Deploy: `az deployment sub create --location koreacentral --template-file main.bicep`
+
 - **VM Insights DCR prerequisite**: Azure Policy-based VM Insights enablement requires a Data Collection Rule (DCR) as the prerequisite; DCR defines what data to collect from VMs
 - **Azure Workbook templates**: Reusable blueprints containing pre-built KQL queries, metrics, charts, and parameters; deploy to create Workbook instances without rebuilding from scratch
 - **AcrPush role**: Least-privilege ACR role for CI/CD pipelines — includes both push/write and pull/read permissions; AcrPull is pull-only; Contributor is too broad
@@ -3179,7 +3208,36 @@ flowchart TB
 - **Bicep 모듈 출력**: `<moduleName>.outputs.<outputName>`으로 접근 — Bicep에서는 `.value` 접미사 불필요(형식화된 값으로 직접 접근)
 - **Bicep targetScope**: `targetScope`를 빼면 리소스 그룹 배포다. 그룹 이름은 `az deployment group create --resource-group rg-app`으로 정한다. `targetScope = 'subscription'`이면 `az deployment sub create`를 쓰고 `--resource-group`은 주지 않는다
 - **Bicep 모듈 범위**: 모듈은 부모 파일이 부르는 다른 Bicep 파일이다. `scope`가 없으면 부모와 같은 곳에 배포된다
-- **Bicep 구독 파일과 리소스 그룹 모듈**: 구독 범위 `main.bicep`은 리소스 그룹만 만든다. 스토리지 계정 리소스는 `storage.bicep`에 있고, `scope: resourceGroup('rg-app')` 때문에 그 그룹 안에 생긴다. `az deployment sub create` 한 번으로 둘 다 배포된다
+- **Bicep 구독 파일과 리소스 그룹 모듈**: 구독 범위 `main.bicep`은 리소스 그룹만 만든다. 스토리지 계정 리소스는 `storage.bicep`에 있고, `scope: resourceGroup('rg-app')` 때문에 그 그룹 안에 생긴다. `az deployment sub create` 한 번으로 둘 다 배포된다 (`--resource-group` 쓰지 않음)
+
+`main.bicep`:
+```bicep
+targetScope = 'subscription'
+
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  name: 'rg-app'
+  location: 'koreacentral'
+}
+
+module storage 'storage.bicep' = {
+  name: 'storageDeploy'
+  scope: resourceGroup('rg-app')
+  dependsOn: [rg]
+}
+```
+
+`storage.bicep`:
+```bicep
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: 'stexam001'
+  location: 'koreacentral'
+  sku: { name: 'Standard_LRS' }
+  kind: 'StorageV2'
+}
+```
+
+배포: `az deployment sub create --location koreacentral --template-file main.bicep`
+
 - **VM Insights DCR 필수 구성 요소**: Azure Policy 기반 VM Insights 활성화에는 데이터 수집 규칙(DCR)이 필수; DCR은 VM에서 수집할 데이터를 정의
 - **Azure Workbook 템플릿**: 미리 빌드된 KQL 쿼리, 메트릭, 차트, 매개변수가 포함된 재사용 가능한 청사진; 처음부터 다시 만들지 않고 Workbook 인스턴스 배포
 - **AcrPush 역할**: CI/CD 파이프라인을 위한 최소 권한 ACR 역할 — 푸시/쓰기 및 가져오기/읽기 권한 모두 포함; AcrPull은 가져오기 전용; Contributor는 과도한 권한
