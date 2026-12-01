@@ -3429,9 +3429,11 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 
 #### Application Insights
 - Azure의 **앱 성능 모니터링** 제품이다. (APM은 Application Insights 약자가 아니라, 이런 성능 모니터링 **분야/종류** 이름)
-- 앱이 느린지, 어디를 호출하는지, 예외가 났는지, 사용자가 어디를 쓰는지 본다. Live Metrics는 거의 실시간 화면, Application Map은 서비스 연결 그림이다.
-- 여러 서비스에 걸친 한 요청을 이어 보는 것이 **분산 추적**이다. 같은 요청은 `operation_Id`로 묶이고, 서비스 사이에 `traceparent` 같은 W3C 헤더로 전달된다.
-- Application Map은 그림만 보여 준다. 실제 연결 데이터는 분산 추적 로그에서 나온다.
+- 보는 것: 응답 속도, 의존 호출, 예외, 사용자 사용 흐름
+- **기능 예**
+  - **Live Metrics**: 거의 실시간 화면
+  - **분산 추적**: 여러 서비스에 걸친 **한 요청**을 이어 봄. 같은 요청은 `operation_Id`로 묶이고, 서비스 사이에 `traceparent` 같은 W3C 헤더로 전달됨
+  - **Application Map**: App Insights **안**의 서비스 연결 **그림**. 그림만 보여 주고, 실제 연결 데이터는 분산 추적 로그에서 나옴
 
 #### Application Insights 샘플링 (세 종류)
 - 샘플링 = 텔레메트리를 전부 저장하지 않고 일부만 남기는 것. 어디서 걸러지는지가 다르다.
