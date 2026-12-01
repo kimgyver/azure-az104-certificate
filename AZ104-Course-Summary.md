@@ -3429,10 +3429,11 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 
 #### Application Insights
 - Azure의 **앱 성능 모니터링** 제품이다. (APM은 Application Insights 약자가 아니라, 이런 성능 모니터링 **분야/종류** 이름)
+- 만드는 화면에는 기능 목록이 안 나온다. 리소스 생성·앱 계측 후, AI 리소스 메뉴에서 화면을 연다.
 - 보는 것: 응답 속도, 의존 호출, 예외, 사용자 사용 흐름
 - **기능 예**
-  - **Live Metrics**: 거의 실시간 화면
-  - **분산 추적**: 여러 서비스에 걸친 **한 요청**을 이어 봄. 같은 요청은 `operation_Id`로 묶이고, 서비스 사이에 `traceparent` 같은 W3C 헤더로 전달됨
+  - **Live Metrics**: **지금 당장** 앱 상태를 **약 1초 지연**으로 보는 라이브 모니터. 요청 수/초·실패율·의존성 호출·예외율·CPU/메모리, 실패한 요청·예외 샘플 스트림. 창을 연 동안만 흐르고 **저장·보관 안 함**(배포 직후·부하 테스트 확인용). 일반 Metrics/Log Analytics와 다름
+  - **분산 추적 (distributed tracing)**: 여러 서비스에 걸친 **한 요청**을 이어 보는 **개념**. 같은 요청은 `operation_Id`로 묶이고, 서비스 사이에 `traceparent` 같은 W3C 헤더로 전달됨. (포털 **Transaction search**는 그 데이터를 검색하는 UI 이름이지, distributed tracing의 번역명이 아님)
   - **Application Map**: App Insights **안**의 서비스 연결 **그림**. 그림만 보여 주고, 실제 연결 데이터는 분산 추적 로그에서 나옴
 
 #### Application Insights 샘플링 (세 종류)
