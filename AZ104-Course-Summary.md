@@ -3407,10 +3407,10 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 - 적용 대상: Entra 디렉터리 역할, Azure 리소스 역할(관리 그룹/구독/RG/리소스), 지원되는 그룹 멤버십/소유권.
 - 라이선스: Microsoft Entra ID P2 또는 Entra ID Governance.
 
-#### Key Vault 권한 모델 (RBAC vs Access Policy)
+#### Key Vault 권한 모델 (RBAC vs Key Vault Access Policy)
 - Key Vault마다 권한 모델은 둘 중 하나다. Access configuration에서 고른다.
 - **Azure RBAC**: Azure 역할 할당. vault뿐 아니라 비밀·키·인증서 하나에도 역할을 줄 수 있다. PIM(Eligible/JIT)과 맞다.
-- **Access Policy**: Key Vault 안의 예전 권한 목록. 보통 vault 전체(그 안의 비밀을 대략 다)에 권한이 간다. 비밀 하나마다 쪼개기 어렵고 PIM과 잘 안 맞다.
+- **Key Vault Access Policy**: Key Vault 안의 예전 권한 목록. Azure Policy·Stored access policy와 다른 것. 보통 vault 전체(그 안의 비밀을 대략 다)에 권한이 간다. 비밀 하나마다 쪼개기 어렵고 PIM과 잘 안 맞다.
 - 시험 패턴: "비밀 단위 권한 + PIM" → Azure RBAC.
 
 #### Key Vault 오브젝트 단위 Scope 예시
@@ -3427,8 +3427,9 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   ```
 - 이 사용자는 `DbPassword`만 읽고, 같은 vault의 `ApiKey`는 못 읽는다. vault 전체에 역할을 주면 둘 다 읽을 수 있다.
 
-#### Application Insights (APM)
-- 앱이 느린지, 어디를 호출하는지, 예외가 났는지, 사용자가 어디를 쓰는지 보는 도구다. Live Metrics는 거의 실시간 화면, Application Map은 서비스 연결 그림이다.
+#### Application Insights
+- Azure의 **앱 성능 모니터링** 제품이다. (APM은 Application Insights 약자가 아니라, 이런 성능 모니터링 **분야/종류** 이름)
+- 앱이 느린지, 어디를 호출하는지, 예외가 났는지, 사용자가 어디를 쓰는지 본다. Live Metrics는 거의 실시간 화면, Application Map은 서비스 연결 그림이다.
 - 여러 서비스에 걸친 한 요청을 이어 보는 것이 **분산 추적**이다. 같은 요청은 `operation_Id`로 묶이고, 서비스 사이에 `traceparent` 같은 W3C 헤더로 전달된다.
 - Application Map은 그림만 보여 준다. 실제 연결 데이터는 분산 추적 로그에서 나온다.
 
