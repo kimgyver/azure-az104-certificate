@@ -1,28 +1,29 @@
-# AZ-104 Microsoft Azure Administrator Associate — 모의시험 5 (한국어)
+# AZ-104 Microsoft Azure Administrator Associate — 모의시험 5 (한국어, 중간 길이)
 
 원문: Attempt 1 / Results (세트 5)  
-형식: 각 문제 바로 아래에 **정답·해설**.
+**문제·보기는 중간 길이 한국어입니다.** 지문 1–2문장, 보기는 짧은 구 형식.  
+형식: 문제 → 보기 → 도메인 → 정답 → 해설
 
 ---
 
 ### 문제 1
-구독 Contributor + storage1 Reader. storage1 유효 권한은?
+한 사용자에게 구독 범위 **Contributor**와 스토리지 계정 storage1 범위 **Reader**가 동시에 할당되어 있습니다. storage1 리소스에 적용되는 유효 권한은?
 
 - A. Reader만
 - B. 충돌로 권한 없음
-- C. Reader와 Contributor 합친 별도 권한
+- C. Reader와 Contributor를 합친 별도 권한
 - D. Contributor
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** D
 
-**해설:** 가산 → 실질 **Contributor**.
+**해설:** RBAC는 가산(additive) 방식입니다. 범위가 겹치면 더 넓은 권한이 적용되므로 storage1에는 **Contributor**가 유효합니다.
 
 ---
 
 ### 문제 2
-모듈 `stgModule`의 `storageEndpoint` 출력 참조는?
+ARM/Bicep 배포에서 부모 템플릿이 자식 모듈 `stgModule`을 호출했습니다. 자식 모듈이 출력한 `storageEndpoint` 값을 부모에서 참조하는 올바른 구문은?
 
 - A. `reference(stgModule).storageEndpoint`
 - B. `stgModule.storageEndpoint`
@@ -33,12 +34,12 @@
 
 **정답:** D
 
-**해설:** `stgModule.outputs.storageEndpoint`.
+**해설:** 모듈 출력은 **`모듈이름.outputs.출력이름`** 형식으로 참조합니다.
 
 ---
 
 ### 문제 3
-`deployStorage`가 true일 때만 스토리지 배포. Bicep 구문은?
+조건부 배포를 사용해 매개 변수 `deployStorage`가 true일 때만 스토리지 계정을 만듭니다. Bicep에서 리소스 선언에 쓰는 올바른 구문은?
 
 - A. `= if (deployStorage) { ... }`
 - B. `when (deployStorage) = { ... }`
@@ -49,12 +50,12 @@
 
 **정답:** A
 
-**해설:** `resource ... = if (deployStorage) { ... }`.
+**해설:** Bicep 조건부 리소스는 **`resource ... = if (조건) { ... }`** 패턴을 사용합니다.
 
 ---
 
 ### 문제 4
-App Gateway: `/images/*` → ImagesPool, 나머지 → DefaultPool. 라우팅 규칙 유형은?
+Application Gateway에서 URL 경로가 `/images/*`인 트래픽은 ImagesPool로, 그 외는 DefaultPool로 보내야 합니다. 이에 맞는 라우팅 규칙 유형은?
 
 - A. Redirect
 - B. Basic with multiple backend pools
@@ -65,31 +66,31 @@ App Gateway: `/images/*` → ImagesPool, 나머지 → DefaultPool. 라우팅 �
 
 **정답:** C
 
-**해설:** **PathBasedRouting** = URL 경로별로 다른 백엔드 풀.
+**해설:** 경로별로 다른 백엔드 풀에 분기하려면 **PathBasedRouting** 규칙과 URL path map이 필요합니다.
 
 ---
 
 ### 문제 5
-Cool 계층 15일째인 블로브를 Archive로 옮길 때 비용 고려사항은?
+Cool 계층에 15일간 보관된 블로브를 Archive 계층으로 옮깁니다. Cool 계층 최소 보관 기간(30일)을 채우지 못했을 때 비용 측면에서 알아둘 점은?
 
-- A. Cool 30일분 조기 삭제 요금
-- B. 30일 미만이면 작업 실패
-- C. Cool은 조기 삭제 요금 없음
-- D. Cool **15일분** 조기 삭제 요금 (잔여 일수)
+- A. Cool 30일분 조기 삭제 요금 전액
+- B. 30일 미만이면 계층 변경 작업 자체가 실패
+- C. Cool 계층은 조기 삭제 요금이 없음
+- D. 잔여 15일분에 해당하는 Cool 조기 삭제 요금
 
 **도메인:** Implement and manage storage
 
 **정답:** D
 
-**해설:** Cool 최소 30일. 15일 후 이동 → 잔여 **15일** 조기 삭제 요금. 작업은 실패하지 않음.
+**해설:** Cool은 최소 30일 보관이 전제입니다. 15일 후 이동하면 남은 **15일분** 조기 삭제 요금이 부과되며, 작업은 정상 완료됩니다.
 
 ---
 
 ### 문제 6
-MI에 container1만 Blob 읽기. Storage Blob Data Reader 범위는?
+관리 ID에 스토리지 계정의 **container1**만 대상으로 **Storage Blob Data Reader**를 할당해야 합니다. 역할 할당 범위로 적절한 것은?
 
-- A. 스토리지 계정
-- B. RG
+- A. 스토리지 계정 전체
+- B. 리소스 그룹
 - C. container1
 - D. 구독
 
@@ -97,12 +98,12 @@ MI에 container1만 Blob 읽기. Storage Blob Data Reader 범위는?
 
 **정답:** C
 
-**해설:** 컨테이너 범위.
+**해설:** Blob 데이터 plane 역할은 컨테이너 수준까지 범위를 좁힐 수 있어 **container1**에 직접 할당하는 것이 맞습니다.
 
 ---
 
 ### 문제 7
-구독 Deny(지역 제한). TestRG만 **영구** 평가 제외, 추가 할당 없이. 할당에서 무엇을?
+구독에 특정 Azure 리전만 허용하는 Deny Policy가 할당되어 있습니다. TestRG는 영구적으로 평가에서 제외하고, 별도 Exemption 없이 구현하려면 할당의 무엇을 설정합니까?
 
 - A. notScopes
 - B. enforcementMode
@@ -113,44 +114,44 @@ MI에 container1만 Blob 읽기. Storage Blob Data Reader 범위는?
 
 **정답:** A
 
-**해설:** **notScopes** = 할당에서 영구·넓은 제외. Exemption은 추적·기간성 시나리오에 더 적합.
+**해설:** Policy 할당의 **notScopes**에 TestRG를 넣으면 해당 RG는 할당 평가에서 제외됩니다. Exemption은 기간·추적이 필요한 예외에 더 적합합니다.
 
 ---
 
 ### 문제 8
-무료 App Service managed certificate 제한은?
+App Service 무료 관리형 인증서(App Service managed certificate)로 사용자 지정 도메인에 HTTPS를 구성할 때 알려진 제한은?
 
-- A. Wildcard 미지원
-- B. IP-based SSL만 가능
-- C. 90일마다 수동 갱신
-- D. Key Vault 저장 필수
+- A. 와일드카드 도메인 미지원
+- B. IP 기반 SSL만 가능
+- C. 90일마다 수동 갱신 필요
+- D. Key Vault에 인증서 저장 필수
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** A
 
-**해설:** Managed cert = **와일드카드 불가**, 자동 갱신, Key Vault 불필요.
+**해설:** Managed certificate는 **와일드카드(`*`)를 지원하지 않으며**, 갱신은 자동이고 Key Vault 저장도 필수가 아닙니다.
 
 ---
 
 ### 문제 9
-GPv1 storage1에 PE를 만들려면 **먼저**?
+GPv1 스토리지 계정 storage1에 Blob용 Private Endpoint를 만들 계획입니다. **가장 먼저** 수행해야 할 작업은?
 
 - A. General Purpose v2로 업그레이드
 - B. Private DNS Zone 생성
-- C. VNet에 service endpoint
-- D. 공용 네트워크 액세스 비활성
+- C. VNet에 스토리지 service endpoint 구성
+- D. 공용 네트워크 액세스 비활성화
 
 **도메인:** Implement and manage storage
 
 **정답:** A
 
-**해설:** PE는 **GPv2** 필요. GPv1은 먼저 업그레이드.
+**해설:** Private Endpoint는 **GPv2**(또는 Blob 전용) 계정에서 지원됩니다. GPv1은 먼저 업그레이드해야 합니다.
 
 ---
 
 ### 문제 10
-AVSet: FD 2, UD 10, VM 15. 계획 유지보수 시 최대 동시 불가 VM은?
+가용성 집합에 fault domain 2, update domain 10으로 VM 15대를 배치했습니다. 플랫폼 유지보수 시 동시에 재부팅될 수 있는 VM은 최대 몇 대입니까?
 
 - A. 8
 - B. 15
@@ -161,12 +162,12 @@ AVSet: FD 2, UD 10, VM 15. 계획 유지보수 시 최대 동시 불가 VM은?
 
 **정답:** C
 
-**해설:** UD 10에 VM 15 → UD당 최대 2 → 최대 **2**.
+**해설:** Update domain은 한 번에 하나씩 갱신됩니다. VM 15대를 UD 10개에 분산하면 한 UD당 최대 2대이므로 동시 불가는 **2대**입니다.
 
 ---
 
 ### 문제 11
-커스텀 역할: 블로브 **데이터** 읽기만 (계정 관리 아님). 구성할 속성은?
+커스텀 RBAC 역할을 만들어 블로브 **데이터 읽기**만 허용하고 스토리지 계정 관리(제어 plane) 작업은 막으려 합니다. 데이터 읽기 권한을 넣을 속성은?
 
 - A. NotActions
 - B. Actions
@@ -177,60 +178,60 @@ AVSet: FD 2, UD 10, VM 15. 계획 유지보수 시 최대 동시 불가 VM은?
 
 **정답:** C
 
-**해설:** DataActions — (데이터 평면).
+**해설:** 스토리지 데이터 plane 작업은 **DataActions**에 정의합니다. Actions는 계정·컨테이너 관리 같은 제어 plane에 해당합니다.
 
 ---
 
 ### 문제 12
-Path 규칙 `/api/*`, `/web/*`. 요청 `/reports/data`는?
+Application Gateway path 규칙에 `/api/*`, `/web/*`만 등록되어 있습니다. 요청 경로가 `/reports/data`일 때 트래픽이 가는 곳은?
 
-- A. 404
+- A. 404 응답
 - B. 기본(default) 백엔드 풀
-- C. APIPool (첫 규칙)
-- D. WebPool (라운드 로빈)
+- C. APIPool(첫 번째 규칙)
+- D. WebPool(라운드 로빈)
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** B
 
-**해설:** 미매칭 → **default backend pool**.
+**해설:** 어떤 path 규칙에도 매칭되지 않으면 **기본 백엔드 풀**로 전달됩니다.
 
 ---
 
 ### 문제 13
-SAS IP 제한에 지원되는 주소 유형은?
+스토리지 SAS에 IP 주소 제한을 설정할 때 허용되는 주소 유형은?
 
-- A. IPv4 공인만
+- A. IPv4 공인 주소만
 - B. VNet 사설 IPv4
-- C. IPv6 공인만
-- D. IPv4와 IPv6 공인
+- C. IPv6 공인 주소만
+- D. IPv4·IPv6 공인 주소 모두
 
 **도메인:** Implement and manage storage
 
 **정답:** A
 
-**해설:** SAS IP 제한 = **IPv4 공인**만.
+**해설:** SAS IP 필터는 **IPv4 공인 IP**만 지원합니다. 사설 주소나 IPv6만으로는 제한할 수 없습니다.
 
 ---
 
 ### 문제 14
-File Sync 클라우드 계층화. NTFS 클러스터 4 KiB. 최소 계층화 가능 파일 크기는?
+Azure File Sync 클라우드 계층화를 쓰며 온프레미스 NTFS 클러스터 크기가 4 KiB입니다. 계층화할 수 있는 **최소** 파일 크기는?
 
 - A. 64 KiB
 - B. 4 KiB
 - C. 8 KiB
-- D. 아무 크기
+- D. 제한 없음
 
 **도메인:** Implement and manage storage
 
 **정답:** C
 
-**해설:** min = max(2×클러스터, 8 KiB) → 4 KiB 클러스터면 **8 KiB**.
+**해설:** 최소 크기는 max(2×클러스터, 8 KiB)입니다. 4 KiB 클러스터이면 **8 KiB** 이상이어야 계층화됩니다.
 
 ---
 
 ### 문제 15
-연결(linked) 템플릿 배포 모드는?
+ARM에서 **연결(linked) 템플릿**을 배포할 때 사용할 수 있는 배포 모드는?
 
 - A. Incremental과 Complete 모두
 - B. Incremental만
@@ -241,28 +242,28 @@ File Sync 클라우드 계층화. NTFS 클러스터 4 KiB. 최소 계층화 가�
 
 **정답:** B
 
-**해설:** Linked = **Incremental만**.
+**해설:** Linked 템플릿은 보안·일관성상 **Incremental** 배포만 지원합니다.
 
 ---
 
 ### 문제 16
-NSG: Rule1(200) Allow SSH 10.0.0.0/24, Rule2(100) Deny SSH Any. 10.0.0.5 → SSH 결과는?
+NSG에 Rule1(우선순위 200) Allow SSH from 10.0.0.0/24, Rule2(우선순위 100) Deny SSH from Any가 있습니다. 10.0.0.5에서 SSH 시도 시 결과는?
 
-- A. 충돌로 실패
-- B. Rule1로 허용
-- C. Rule2가 우선순위 높아 거부
-- D. Allow가 Deny보다 우선해 허용
+- A. 규칙 충돌로 연결 실패
+- B. Rule1이 뒤에서 허용
+- C. Rule2가 우선순위가 높아 거부
+- D. Allow가 Deny보다 항상 우선해 허용
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** C
 
-**해설:** Priority 100 Deny가 먼저 → 거부.
+**해설:** 낮은 숫자가 먼저 평가됩니다. 우선순위 **100**인 Deny가 먼저 적용되어 SSH는 **거부**됩니다.
 
 ---
 
 ### 문제 17
-Blob PE DNS Zone 이름은?
+Blob 스토리지 Private Endpoint용으로 연결할 Private DNS Zone 이름은?
 
 - A. blob.core.windows.net
 - B. privatelink.vnet1.blob.core.windows.net
@@ -273,60 +274,60 @@ Blob PE DNS Zone 이름은?
 
 **정답:** C
 
-**해설:** `privatelink.blob.core.windows.net`.
+**해설:** Blob PE의 표준 Private DNS Zone은 **`privatelink.blob.core.windows.net`** 입니다.
 
 ---
 
 ### 문제 18
-ASR 장애 조치 **commit** 시 일어나는 일은?
+Azure Site Recovery에서 장애 조치 후 **커밋(commit)** 을 실행하면 해당 VM에 대해 어떤 일이 일어납니까?
 
-- A. 원본 VM 자동 삭제
-- B. 보조→원본 복제 자동 재개
-- C. 해당 VM의 Site Recovery **복구 시점 전부 삭제**
-- D. 동일 대상 지역으로 추가 failover 가능 상태
+- A. 원본 VM이 자동 삭제됨
+- B. 보조→원본 방향 복제가 자동 재개됨
+- C. 해당 VM의 Site Recovery 복구 시점이 모두 삭제됨
+- D. 같은 대상 지역으로 추가 failover 가능 상태가 됨
 
 **도메인:** Monitor and maintain Azure resources
 
 **정답:** C
 
-**해설:** Commit → **복구 시점 삭제**.
+**해설:** Failover **commit**은 복구를 확정하며, 해당 VM의 **복구 시점(recovery points)이 삭제**됩니다.
 
 ---
 
 ### 문제 19
-수명 주기로 Archive 전환. 적용되는 블로브는?
+스토리지 수명 주기 정책으로 블로브를 Archive 계층으로 자동 전환합니다. 정책이 적용되는 블로브 유형은?
 
-- A. Page만
-- B. Block만
+- A. Page blob만
+- B. Block blob만
 - C. 둘 다 불가
-- D. Page와 Block 모두
+- D. Page blob과 Block blob 모두
 
 **도메인:** Implement and manage storage
 
 **정답:** B
 
-**해설:** Archive 계층화 = **block blob만**.
+**해설:** Archive로의 계층 변경(수명 주기)은 **block blob**에만 적용됩니다.
 
 ---
 
 ### 문제 20
-ASR reprotect 전에 확인할 VM 상태는?
+Site Recovery에서 장애 조치된 VM에 **reprotect**(역방향 보호)를 설정하기 전에 확인해야 할 VM 상태는?
 
 - A. Failover committed
-- B. Mobility agent 수동 재설치
-- C. 보조 지역에 새 RSV
-- D. 캐시 스토리지 삭제·재생성
+- B. Mobility agent 수동 재설치 완료
+- C. 보조 지역에 새 Recovery Services Vault 생성
+- D. 캐시 스토리지 삭제 후 재생성
 
 **도메인:** Monitor and maintain Azure resources
 
 **정답:** A
 
-**해설:** Reprotect 전 **Failover committed**.
+**해설:** Reprotect 전에는 장애 조치가 **commit**된 상태여야 합니다.
 
 ---
 
 ### 문제 21
-Basic ACR → Premium (geo-replication). CLI는?
+Basic SKU Azure Container Registry를 Premium으로 올려 geo-replication을 쓰려 합니다. 적절한 Azure CLI 명령은?
 
 - A. `az acr update --name ACR1 --sku Premium`
 - B. `az acr create --name ACR1 --sku Premium`
@@ -337,12 +338,12 @@ Basic ACR → Premium (geo-replication). CLI는?
 
 **정답:** A
 
-**해설:** `az acr update --sku Premium`.
+**해설:** 기존 레지스트리 SKU 변경은 **`az acr update --sku Premium`** 으로 합니다.
 
 ---
 
 ### 문제 22
-Azure Files 백업, 하루 최대 예약 백업 횟수는?
+Azure Backup으로 Azure Files 공유를 백업할 때, 하루에 예약할 수 있는 백업 횟수 **최대**는?
 
 - A. 12
 - B. 24
@@ -353,28 +354,28 @@ Azure Files 백업, 하루 최대 예약 백업 횟수는?
 
 **정답:** D
 
-**해설:** Files 백업 하루 최대 **6회**.
+**해설:** Azure Files 백업은 하루 최대 **6회**까지 스케줄할 수 있습니다.
 
 ---
 
 ### 문제 23
-역할 할당 3900개. 사용자 50명 보안 그룹에 Reader. 최소 노력으로?
+구독에 RBAC 역할 할당이 3,900개입니다. 50명 사용자에게 Reader를 주되 할당 개수를 최소화하려면 어떻게 합니까?
 
-- A. 그룹에 Reader 한 번 할당
-- B. 기존 할당을 먼저 제거
-- C. 사용자 50명에게 개별 할당
-- D. Reader+그룹을 합친 커스텀 역할
+- A. 보안 그룹에 Reader 한 번 할당
+- B. 기존 할당을 먼저 대량 제거
+- C. 사용자 50명에게 각각 Reader 할당
+- D. Reader와 그룹을 합친 커스텀 역할 생성
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** A
 
-**해설:** 그룹 1할당 = 1개. 한도 4000 여유.
+**해설:** 그룹에 **한 번** 할당하면 할당 1개만 추가됩니다. 구독 한도 4,000개 안에 여유가 있습니다.
 
 ---
 
 ### 문제 24
-여러 LB 규칙이 **같은 백엔드 포트**를 쓰고, 백엔드에 **원본 목적지 IP(프론트엔드)**를 유지하려면?
+Standard Load Balancer에서 여러 LB 규칙이 **같은 백엔드 포트**를 쓰면서, 백엔드 VM이 수신 패킷의 **목적지 IP를 프론트엔드 IP로 유지**해야 합니다. 필요한 설정은?
 
 - A. HA Ports
 - B. TCP Reset on idle
@@ -385,12 +386,12 @@ Azure Files 백업, 하루 최대 예약 백업 횟수는?
 
 **정답:** D
 
-**해설:** Floating IP — (백엔드 포트 재사용 + 목적지 IP 유지).
+**해설:** **Floating IP**를 켜면 목적지 IP가 프론트엔드 IP로 유지되며, 동일 백엔드 포트를 여러 규칙에서 공유할 수 있습니다.
 
 ---
 
 ### 문제 25
-Workbook에서 리소스 인벤토리/메타데이터 쿼리 데이터 소스는?
+Azure Monitor Workbook에서 구독 전체 리소스 인벤토리와 리소스 메타데이터를 조회하는 데이터 소스로 적합한 것은?
 
 - A. JSON
 - B. Azure Resource Graph
@@ -401,60 +402,60 @@ Workbook에서 리소스 인벤토리/메타데이터 쿼리 데이터 소스는
 
 **정답:** B
 
-**해설:** Azure Resource Graph
+**해설:** 대규모 리소스 목록·메타데이터 질의에는 **Azure Resource Graph**가 적합합니다.
 
 ---
 
 ### 문제 26
-Basic App Service에 배포 슬롯(blue-green). **먼저**?
+Basic 요금제 App Service에 배포 슬롯(blue-green)을 사용하려 합니다. 슬롯을 만들기 **전에** 해야 할 작업은?
 
-- A. production에 auto swap
+- A. 프로덕션 슬롯에 auto swap 설정
 - B. Standard 이상으로 Scale up
-- C. Traffic routing 설정
-- D. staging 슬롯 생성
+- C. Traffic routing(가중치) 설정
+- D. staging 슬롯 먼저 생성
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** B
 
-**해설:** 슬롯 = Standard+ → **Scale up**.
+**해설:** 배포 슬롯은 **Standard 이상** App Service에서만 지원되므로 먼저 Scale up이 필요합니다.
 
 ---
 
 ### 문제 27
-Windows 11 디바이스를 자동으로 넣는 그룹은?
+Entra ID에서 Windows 11 디바이스를 규칙에 따라 자동으로 멤버십에 넣으려 합니다. 사용할 그룹 유형·멤버십 조합은?
 
-- A. M365 + Dynamic Device
+- A. Microsoft 365 + Dynamic Device
 - B. Security + Assigned
-- C. M365 + Dynamic User
+- C. Microsoft 365 + Dynamic User
 - D. Security + Dynamic Device
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** D
 
-**해설:** Security + Dynamic Device.
+**해설:** 디바이스 기준 동적 멤버십은 **Security 그룹**의 **Dynamic Device** 규칙으로 구성합니다.
 
 ---
 
 ### 문제 28
-ACR에서 Team A만 `team-a/app1` 리포지토리. 기능은?
+단일 ACR에서 Team A만 `team-a/app1` 리포지토리에 push/pull 하게 제한하려 합니다. 적합한 기능은?
 
-- A. Contributor SP
-- B. 레지스트리 범위 AcrPull
-- C. 팀별 별도 ACR
+- A. Contributor 서비스 주체
+- B. 레지스트리 전체 AcrPull
+- C. 팀별 별도 ACR 생성
 - D. Repository-scoped tokens + scope map
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** D
 
-**해설:** Repository-scoped token + scope map.
+**해설:** **리포지토리 범위 토큰**과 **scope map**으로 저장소 단위 권한을 세밀하게 줄 수 있습니다.
 
 ---
 
 ### 문제 29
-Service Health **Health History** 포털 보관(비활성 후)은?
+Azure Service Health에서 **Health History**를 포털에 표시하는 기간(리소스 비활성화 이후 포함)은?
 
 - A. 365일
 - B. 30일
@@ -465,12 +466,12 @@ Service Health **Health History** 포털 보관(비활성 후)은?
 
 **정답:** D
 
-**해설:** Health History 포털 **90일**.
+**해설:** Service Health **Health History**는 포털에서 **90일** 동안 조회할 수 있습니다.
 
 ---
 
 ### 문제 30
-SMB 파일 공유: 읽기·쓰기·삭제, ACL 변경은 불가. 역할은?
+Azure Files SMB 공유에서 파일 읽기·쓰기·삭제는 가능하지만 NTFS ACL 변경은 불가하게 하려 합니다. 할당할 역할은?
 
 - A. Storage File Data SMB Share Reader
 - B. Storage Account Contributor
@@ -481,28 +482,28 @@ SMB 파일 공유: 읽기·쓰기·삭제, ACL 변경은 불가. 역할은?
 
 **정답:** D
 
-**해설:** SMB Contributor (Elevated는 ACL까지).
+**해설:** **SMB Share Contributor**는 데이터 R/W/D를 허용하고, ACL 변경은 **Elevated Contributor** 권한입니다.
 
 ---
 
 ### 문제 31
-Free(F1)에 사용자 지정 도메인+SSL. **먼저**?
+Free(F1) App Service에 사용자 지정 도메인과 SSL을 연결하려 합니다. **가장 먼저** 필요한 작업은?
 
-- A. 최소 Basic으로 Scale up
+- A. 최소 Basic 요금제로 Scale up
 - B. App Service Certificate 구매
 - C. Key Vault 생성
-- D. CNAME 추가
+- D. CNAME 레코드만 추가
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** A
 
-**해설:** 커스텀 SSL = 최소 **Basic**.
+**해설:** 사용자 지정 도메인·SSL 바인딩은 **Basic 이상** 요금제에서 지원됩니다.
 
 ---
 
 ### 문제 32
-NSG 커스텀 규칙 **최고 우선순위**(가장 먼저 평가) 숫자는?
+NSG 사용자 정의 규칙 중 **가장 먼저 평가**되는 규칙의 우선순위(priority) 숫자는?
 
 - A. 100
 - B. 65500
@@ -513,92 +514,92 @@ NSG 커스텀 규칙 **최고 우선순위**(가장 먼저 평가) 숫자는?
 
 **정답:** A
 
-**해설:** 커스텀 우선순위 최소(최고) **100**.
+**해설:** 사용자 정의 규칙 priority는 100~4096이며, **100**이 가장 높은 우선순위(먼저 평가)입니다.
 
 ---
 
 ### 문제 33
-ASG-Web에 Subnet1 NIC가 있음. Subnet2(같은 VNet) NIC를 추가할 수 있나?
+ASG-Web에 Subnet1의 NIC가 이미 연결되어 있습니다. **같은 VNet**의 Subnet2에 있는 NIC도 이 ASG에 추가할 수 있습니까?
 
-- A. 아니요 — 같은 서브넷만
-- B. 예 — 공인 IP 있을 때
-- C. 예 — Subnet2가 같은 VNet이면
+- A. 아니요 — 같은 서브넷의 NIC만 가능
+- B. 예 — 공인 IP가 있을 때만
+- C. 예 — 같은 VNet이면 서브넷이 달라도 가능
 - D. 아니요 — ASG당 NIC 10개 한도
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** C
 
-**해설:** ASG = **같은 VNet** 내 서브넷 가능.
+**해설:** ASG는 **동일 VNet** 안의 여러 서브넷 NIC를 함께 묶을 수 있습니다.
 
 ---
 
 ### 문제 34
-지역 단일 VM을 **같은 지역 AZ**로, 관리 노력 최소화?
+리전 단일(비영역) VM을 **같은 리전의 가용성 영역**으로 옮기되 관리 부담을 최소화하려 합니다. 권장 방법은?
 
-- A. Availability + scaling에서 AZ로 이동
-- B. Resource Mover로 다른 지역
-- C. 삭제 후 availability set에 재생성
-- D. Backup으로 availability set에 복원
+- A. 포털 Availability + scaling에서 AZ로 이동
+- B. Azure Resource Mover로 다른 리전 이동
+- C. VM 삭제 후 가용성 집합에 재생성
+- D. Backup에서 가용성 집합으로 복원
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** A
 
-**해설:** 포털 Availability + scaling으로 **지역→영역** 이동.
+**해설:** 지원되는 VM은 포털 **Availability + scaling**에서 동일 리전 **가용성 영역**으로 이동할 수 있습니다.
 
 ---
 
 ### 문제 35
-Blob Data Contributor만 있고 포털에서 컨테이너 탐색 불가. 추가할 역할은?
+스토리지 계정에 **Storage Blob Data Contributor**만 있어 Azure Portal에서 컨테이너 목록이 보이지 않습니다. 포털 탐색까지 가능하게 추가할 역할은?
 
-- A. Shared Key 사용
-- B. Storage Account Contributor (구독)
-- C. Storage Blob Data Owner (컨테이너)
-- D. Reader (스토리지 계정)
+- A. Shared Key로 직접 액세스
+- B. 구독 범위 Storage Account Contributor
+- C. 컨테이너 범위 Storage Blob Data Owner
+- D. 스토리지 계정 범위 Reader
 
 **도메인:** Implement and manage storage
 
 **정답:** D
 
-**해설:** 데이터 역할 + 포털 탐색용 **Reader**.
+**해설:** 데이터 plane 역할만으로는 ARM 리소스 트리가 보이지 않습니다. **Reader**(관리 plane 조회)를 추가하면 포털에서 계정·컨테이너를 탐색할 수 있습니다.
 
 ---
 
 ### 문제 36
-테넌트 전 구독 RG에 쓸 태그 Policy 정의 저장 위치는?
+테넌트의 모든 구독·리소스 그룹에 공통 태그를 강제하는 Policy **정의**를 한곳에 두려 합니다. 정의를 저장하기 적합한 범위는?
 
-- A. Azure AD tenant
+- A. Azure AD 테넌트 루트
 - B. Management group
-- C. Resource group
-- D. 구독마다 개별
+- C. 단일 Resource group
+- D. 구독마다 동일 정의를 개별 생성
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** B
 
-**해설:** 정의 위치 = **MG**(또는 구독). 다중 구독이면 MG.
+**해설:** 여러 구독에 재사용할 Policy 정의는 **관리 그룹**(또는 구독)에 저장하고 하위로 할당하는 것이 일반적입니다.
 
 ---
 
 ### 문제 37
-동적 그룹 멤버 사용자 2000명. 라이선스 요구는?
+동적 그룹 멤버가 사용자 계정 2,000명입니다. 멤버십이 동작하려면 라이선스 측면에서 필요한 것은?
 
-- A. Free로 전원
-- B. P2로 전원
-- C. P1 **2000개**
-- D. 관리자 P1 하나
+- A. 전원 Microsoft Entra ID Free
+- B. 전원 P2
+- C. 멤버 사용자마다 P1 **2,000개**
+- D. 관리자 한 명만 P1
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** C
 
-**해설:** 동적 그룹 멤버 사용자마다 **P1**.
+**해설:** 사용자 기준 동적 그룹의 **멤버 사용자**마다 **Entra ID P1**(이상) 라이선스가 필요합니다.
 
 ---
 
 ### 문제 38
-Entra 자격 증명으로 서명하는 가장 안전한 SAS는?
+Microsoft Entra 자격 증명으로 서명하는 SAS 중 보안상 가장 권장되는 형태는?
 
 - A. Service SAS
 - B. User delegation SAS
@@ -609,12 +610,12 @@ Entra 자격 증명으로 서명하는 가장 안전한 SAS는?
 
 **정답:** B
 
-**해설:** User delegation SAS
+**해설:** **User delegation SAS**는 Entra ID 기반 서명으로 키 노출 없이 제한된 Blob 액세스를 줄 수 있습니다.
 
 ---
 
 ### 문제 39
-태그를 지원하지 않는 리소스는 평가하지 않는 Policy **mode**는?
+태그를 지원하지 않는 리소스 유형은 Policy 평가에서 제외하고 싶습니다. Policy 정의의 **mode**는?
 
 - A. Indexed
 - B. Disabled
@@ -625,60 +626,60 @@ Entra 자격 증명으로 서명하는 가장 안전한 SAS는?
 
 **정답:** A
 
-**해설:** **Indexed** = 태그/위치를 지원하는 리소스 유형만 평가.
+**해설:** **Indexed** 모드는 태그·위치를 지원하는 리소스 유형만 평가 대상으로 합니다.
 
 ---
 
 ### 문제 40
-Subnet에 App Service VNet 통합(위임) + 같은 서브넷에 SQL PE. 어떻게?
+한 서브넷에 App Service **VNet 통합(서브넷 위임)** 과 **SQL Private Endpoint**를 같이 두려 합니다. 권장 구성은?
 
-- A. PE용 **별도 서브넷** 생성
-- B. PE 만든 뒤 위임 제거
-- C. SE로 위임 대체
-- D. 위임 서브넷에서 PE network policies 사용
+- A. PE 전용 **별도 서브넷** 생성
+- B. PE 생성 후 위임 제거
+- C. Service endpoint로 위임 대체
+- D. 위임 서브넷에서 PE network policies만 사용
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** A
 
-**해설:** 위임 서브넷 ≠ PE. **별도 비위임 서브넷**.
+**해설:** 위임된 서브넷에는 PE를 함께 두기 어렵습니다. PE는 **별도 비위임 서브넷**에 배치합니다.
 
 ---
 
 ### 문제 41
-키 회전 리마인더 버튼이 회색. 먼저?
+스토리지 계정에서 키 회전 알림(리마인더) 버튼이 비활성(회색)입니다. 버튼을 쓰려면 **먼저** 해야 할 일은?
 
-- A. 액세스 키를 **각각 최소 한 번** 재생성
-- B. Premium 성능으로 업그레이드
-- C. Shared Key 비활성
-- D. Key Vault 통합
+- A. 액세스 키를 key1·key2 **각각 최소 한 번** 재생성
+- B. Premium 성능 계층으로 업그레이드
+- C. Shared Key 액세스 비활성화
+- D. Key Vault 통합 구성
 
 **도메인:** Implement and manage storage
 
 **정답:** A
 
-**해설:** keyCreationTime 위해 키 **각 1회** 회전.
+**해설:** 회전 알림은 **keyCreationTime**이 있어야 동작합니다. 각 키를 한 번씩 재생성해 타임스탬프를 만듭니다.
 
 ---
 
 ### 문제 42
-부서 Sales/Marketing/Finance. 효율적인 동적 연산자는?
+동적 그룹 규칙에서 부서 속성이 Sales, Marketing, Finance 중 하나인 사용자를 포함하려 합니다. 가장 효율적인 연산자는?
 
-- A. -like
-- B. -match
-- C. -in
-- D. -contains
+- A. `-like`
+- B. `-match`
+- C. `-in`
+- D. `-contains`
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** C
 
-**해설:** `['Sales','Marketing','Finance']`.
+**해설:** 여러 값 중 하나와 일치할 때는 **`user.department -in ['Sales','Marketing','Finance']`** 형태가 간결합니다.
 
 ---
 
 ### 문제 43
-리소스 속성·역할 할당 조회만, 변경 불가. MI에 줄 역할은?
+관리 ID가 리소스 속성과 RBAC 역할 할당을 **조회만** 하고 변경은 하지 못하게 하려 합니다. 할당할 역할은?
 
 - A. Contributor
 - B. RBAC Administrator
@@ -689,12 +690,12 @@ Subnet에 App Service VNet 통합(위임) + 같은 서브넷에 SQL PE. 어떻�
 
 **정답:** C
 
-**해설:** **Reader** = 리소스·역할 할당 조회만, 변경 불가.
+**해설:** **Reader**는 리소스 메타데이터와 역할 할당을 읽기만 하며 쓰기 권한이 없습니다.
 
 ---
 
 ### 문제 44
-메트릭 경고 **최고** 심각도는?
+Azure Monitor 메트릭 경고의 심각도(severity) 중 **가장 높은** 수준은?
 
 - A. Sev0
 - B. Critical
@@ -705,12 +706,12 @@ Subnet에 App Service VNet 통합(위임) + 같은 서브넷에 SQL PE. 어떻�
 
 **정답:** A
 
-**해설:** Sev0 — (최고).
+**해설:** 메트릭 경고 심각도는 Sev0이 **가장 높고**, Sev4가 가장 낮습니다.
 
 ---
 
 ### 문제 45
-SQL 트랜잭션 로그 디스크 host caching은?
+SQL Server VM의 **트랜잭션 로그 전용** 데이터 디스크에 권장하는 host caching 설정은?
 
 - A. ReadWrite
 - B. WriteOnly
@@ -721,12 +722,12 @@ SQL 트랜잭션 로그 디스크 host caching은?
 
 **정답:** C
 
-**해설:** 트랜잭션 로그 디스크 = **None**.
+**해설:** SQL 트랜잭션 로그 디스크에는 캐싱을 끈 **None**이 권장됩니다.
 
 ---
 
 ### 문제 46
-같은 RG에 이미 있는 스토리지를 Bicep에서 참조. 구문은?
+Bicep 배포에서 같은 리소스 그룹에 **이미 존재하는** 스토리지 계정을 참조하려 합니다. 올바른 선언은?
 
 - A. `= { existing: true name: '...' }`
 - B. `existing = { name: '...' }`
@@ -737,12 +738,12 @@ SQL 트랜잭션 로그 디스크 host caching은?
 
 **정답:** B
 
-**해설:** `resource ... existing = { name: '...' }`.
+**해설:** 기존 리소스는 **`resource ... existing = { name: '...' }`** 로 선언합니다.
 
 ---
 
 ### 문제 47
-ACR push+pull, 이미지 삭제·레지스트리 설정 관리 불가. 역할은?
+ACR에서 이미지 push·pull은 가능하지만 이미지 삭제나 레지스트리 설정 변경은 막으려 합니다. 할당할 역할은?
 
 - A. AcrPush
 - B. AcrDelete
@@ -753,12 +754,12 @@ ACR push+pull, 이미지 삭제·레지스트리 설정 관리 불가. 역할은
 
 **정답:** A
 
-**해설:** **AcrPush** = push+pull. 삭제/레지스트리 관리 권한 없음.
+**해설:** **AcrPush**는 push와 pull을 허용하지만 삭제·레지스트리 관리 권한은 포함하지 않습니다.
 
 ---
 
 ### 문제 48
-B2B 초대 미수락. Graph에서 초대 상태 속성은?
+Microsoft Graph로 B2B 초대를 보냈는데 아직 수락하지 않은 게스트 사용자입니다. 초대 대기 상태를 나타내는 속성은?
 
 - A. identities
 - B. externalUserState
@@ -769,44 +770,44 @@ B2B 초대 미수락. Graph에서 초대 상태 속성은?
 
 **정답:** B
 
-**해설:** externalUserState — (PendingAcceptance 등).
+**해설:** **`externalUserState`**(예: PendingAcceptance)로 외부 사용자 초대·수락 상태를 확인합니다.
 
 ---
 
 ### 문제 49
-여러 Policy 정의를 묶고 공통 매개변수 전달. 만들 것은?
+여러 Policy 정의를 한 세트로 묶고, 공통 매개 변수를 한 번에 전달해 할당하려 합니다. 만들 것은?
 
-- A. 규칙 여러 개의 단일 정의
-- B. MG inheritance만
+- A. 규칙 여러 개가 들어 있는 단일 Policy 정의만
+- B. MG inheritance 설정만
 - C. Policy initiative + initiative parameters
-- D. 동일 매개변수의 개별 할당 여러 개
+- D. 동일 매개 변수로 Policy 할당을 여러 번
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** C
 
-**해설:** + initiative parameters.
+**해설:** **Policy initiative(정책 이니셔티브)** 에 정의를 묶고 **initiative parameters**로 공통 값을 전달합니다.
 
 ---
 
 ### 문제 50
-Subnet NSG1 + NIC NSG2. 인터넷→443 성공 조건은?
+VM NIC에 NSG2가, NIC가 속한 서브넷에 NSG1이 연결되어 있습니다. 인터넷에서 VM의 HTTPS(443)로 접속하려면?
 
-- A. NSG2만 허용하면 됨
-- B. NSG1과 NSG2 **둘 다** 인바운드 허용
-- C. 둘 중 하나만 허용
-- D. NSG1만 허용하면 됨
+- A. NSG2만 443 허용이면 됨
+- B. NSG1과 NSG2 **둘 다** 인바운드에서 443 허용
+- C. 둘 중 하나만 허용하면 됨
+- D. NSG1만 443 허용이면 됨
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** B
 
-**해설:** 인바운드: 서브넷 NSG → NIC NSG, **둘 다 허용**.
+**해설:** 인바운드는 **서브넷 NSG → NIC NSG** 순으로 평가되며, **둘 다** 해당 트래픽을 허용해야 합니다.
 
 ---
 
 ### 문제 51
-Global Administrator의 SSPR에 **금지**된 인증 방법은?
+Global Administrator 역할 사용자가 셀프 서비스 암호 재설정(SSPR)을 할 때 **사용할 수 없는** 인증 방법은?
 
 - A. Mobile phone
 - B. Microsoft Authenticator
@@ -817,28 +818,28 @@ Global Administrator의 SSPR에 **금지**된 인증 방법은?
 
 **정답:** D
 
-**해설:** 관리자 SSPR에 **보안 질문 금지**.
+**해설:** 관리자 계정의 SSPR에서는 **보안 질문(security questions)** 을 인증 방법으로 쓸 수 없습니다.
 
 ---
 
 ### 문제 52
-컨테이너 soft delete. 같은 이름으로 새 컨테이너 만든 뒤 원본 복구하려면?
+Blob 컨테이너 soft delete가 켜져 있습니다. 삭제된 컨테이너와 **같은 이름**으로 새 컨테이너를 만든 뒤, soft-deleted 원본을 복구하려면?
 
-- A. soft-deleted가 새 컨테이너를 덮어씀
-- B. **새 컨테이너 삭제 후** 원본 이름으로 복구
+- A. soft-deleted가 새 컨테이너를 자동 덮어씀
+- B. **새 컨테이너를 삭제한 뒤** 원본 이름으로 복구
 - C. blob soft delete로 개별 복구
-- D. 다른 이름으로 soft-deleted 복구
+- D. 다른 이름으로만 soft-deleted 복구 가능
 
 **도메인:** Monitor and maintain Azure resources
 
 **정답:** B
 
-**해설:** 원본 이름 복구 → 새 컨테이너 **먼저 삭제**.
+**해설:** 이름이 충돌하면 먼저 **새 컨테이너를 삭제**해야 soft-deleted 컨테이너를 원래 이름으로 복구할 수 있습니다.
 
 ---
 
 ### 문제 53
-경로: System 10.0.0.0/16 VNet, UDR 10.0.0.0/24 Virtual appliance, BGP 10.0.0.0/24 Gateway. 대상 10.0.0.50 next hop은?
+VNet 시스템 경로 10.0.0.0/16, UDR 10.0.0.0/24 → Virtual appliance, BGP 10.0.0.0/24 → Virtual network gateway가 있습니다. 목적지 10.0.0.50의 next hop은?
 
 - A. Virtual network gateway
 - B. Virtual network
@@ -849,76 +850,76 @@ Global Administrator의 SSPR에 **금지**된 인증 방법은?
 
 **정답:** D
 
-**해설:** LPM으로 /24 선택 → 같은 접두사면 **UDR > BGP** → Virtual appliance.
+**해설:** /24가 더 구체적(longest prefix)이며, 동일 접두사에서는 **UDR이 BGP보다 우선**해 **Virtual appliance**로 갑니다.
 
 ---
 
 ### 문제 54
-Sub1 Owner가 MG-Finance에서 상속. MG-IT(Owner)로 옮기려면?
+구독 Sub1이 MG-Finance에 있으며 여기서 **Owner** 역할을 상속받았습니다. Sub1을 MG-IT로 옮기려면 MG-IT에 대해 어떤 조건이 필요합니까?
 
 - A. Contributor만 있는 아무 MG
-- B. 테넌트 아무 MG
-- C. 루트만
-- D. **Owner가 있는 MG만**
+- B. 테넌트의 아무 MG
+- C. 루트 MG만
+- D. **Owner가 할당된 MG**만
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** D
 
-**해설:** Owner가 상속이면 이동 대상도 **Owner 있는 MG**.
+**해설:** 구독 이동 시 대상 MG에서도 구독에 필요한 권한(Owner 상속 등)을 유지하려면 대상 MG에 **Owner**가 있어야 합니다.
 
 ---
 
 ### 문제 55
-ACI를 Subnet1에 VNet 배포. 배포 전 필수 작업은?
+Azure Container Instances를 VNet의 Subnet1에 배포하려 합니다. 배포 **전에** 서브넷에서 필수로 해야 할 구성은?
 
 - A. Subnet1을 `Microsoft.ContainerInstance/containerGroups`에 **위임**
-- B. NSG 인바운드만
-- C. ContainerInstance SE
-- D. VNet private endpoint
+- B. NSG 인바운드 규칙만 추가
+- C. Container Instance service endpoint
+- D. VNet private endpoint 생성
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** A
 
-**해설:** ACI VNet = 서브넷 **위임** 필수.
+**해설:** VNet에 ACI를 넣으려면 서브넷을 **`Microsoft.ContainerInstance/containerGroups`에 위임**해야 합니다.
 
 ---
 
 ### 문제 56
-Service Health 알림용 Action group **지역**은?
+Azure Service Health 알림에 연결하는 Action group의 **지역(location)** 은?
 
 - A. Global
 - B. 리소스가 있는 아무 지역
 - C. 구독 기본 지역
-- D. 모니터 대상과 같은 지역
+- D. 모니터 대상 리소스와 동일 지역
 
 **도메인:** Monitor and maintain Azure resources
 
 **정답:** A
 
-**해설:** Service Health AG = **Global**.
+**해설:** Service Health용 Action group은 **Global** 리전에 만들어야 합니다.
 
 ---
 
 ### 문제 57
-Firewall: Network RC priority 100, Application RC priority 200. 443이 둘 다 매칭. 처리 순서는?
+Azure Firewall에서 Network rule collection(우선순위 100)과 Application rule collection(우선순위 200)이 모두 TCP 443 트래픽과 매칭됩니다. 실제 평가 순서는?
 
-- A. Application이 먼저 (443이라서)
-- B. **유형상 Network가 Application보다 먼저** (우선순위 숫자와 무관)
-- C. 동시 처리
-- D. priority 100만 먼저 (유형 무시)
+- A. Application이 443이라 먼저
+- B. **규칙 유형상 Network가 Application보다 먼저** (숫자 우선순위와 무관)
+- C. 두 규칙을 동시에 적용
+- D. priority 100인 Network만 적용
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** B
 
-**해설:** 유형 순서: Network before Application (숫자 우선순위와 별개).
+**해설:** Firewall은 **Network → Application → NAT** 순으로 유형별 평가가 먼저이며, 컬렉션 priority 숫자와는 별개입니다.
 
 ---
 
 ### 문제 58
-여러 사용자 지정 도메인, **같은 IP**에 여러 인증서. 바인딩은?
+App Service에 여러 사용자 지정 도메인을 **같은 공용 IP**에 바인딩하고 도메인마다 다른 SSL 인증서를 씁니다. 필요한 TLS 바인딩 유형은?
 
 - A. IP-based SSL
 - B. Client certificate authentication
@@ -929,43 +930,39 @@ Firewall: Network RC priority 100, Application RC priority 200. 443이 둘 다 �
 
 **정답:** D
 
-**해설:** **SNI SSL** = 같은 IP에 여러 인증서.
+**해설:** 동일 IP에서 호스트별 인증서를 쓰려면 **SNI SSL**이 필요합니다.
 
 ---
 
 ### 문제 59
-커스텀 역할: Actions `Microsoft.CostManagement/*`, NotActions `exports/delete`. 사용자 가능 작업은?
+커스텀 역할에 Actions `Microsoft.CostManagement/*`, NotActions `Microsoft.CostManagement/exports/delete`가 있습니다. 이 역할 사용자가 할 수 있는 작업은?
 
-- A. exports/delete만
-- B. Cost Management 전부 except exports 삭제
-- C. exports 삭제 포함 전부
+- A. exports/delete만 가능
+- B. Cost Management 전반 가능, exports 삭제만 제외
+- C. exports 삭제 포함 Cost Management 전부
 - D. NotActions 때문에 Cost Management 전부 불가
 
 **도메인:** Manage Azure identities and governance
 
 **정답:** B
 
-**해설:** Actions − NotActions → exports 삭제만 제외한 Cost Management.
+**해설:** **Actions에서 NotActions를 뺀** 권한이 적용되므로 exports **삭제**만 제외한 Cost Management 작업이 가능합니다.
 
 ---
 
 ### 문제 60
-AppGW: `/images/*`와 `/videos/*`를 다른 서버 집합으로. 구성은?
+Application Gateway에서 `/images/*`와 `/videos/*`를 서로 다른 백엔드 풀로 보내려 합니다. 적합한 구성은?
 
 - A. Path-based routing + URL path map
-- B. Multi-site listener
-- C. Redirect + path rewrite
+- B. Multi-site listener만
+- C. Redirect + path rewrite만
 - D. Basic rule + 다중 백엔드 풀
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** A
 
-**해설:** Path-based + URL path map.
-
----
-
-*모의시험 5 한글 정리.*
+**해설:** 경로별 백엔드 분기는 **Path-based routing**과 **URL path map**으로 구성합니다.
 
 ---
 
