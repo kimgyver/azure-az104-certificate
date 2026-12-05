@@ -831,7 +831,7 @@ DTU **Basic** Azure SQL Database. PITR 백업 보존 **최대** 일수는?
 
 **정답:** A
 
-**해설:** Basic DTU의 PITR 최대 보존은 **7일**입니다.
+**해설:** Basic DTU의 PITR 최대 보존은 **7일**. Standard/Premium(및 일반 vCore) PITR은 **최대 35일**. 선택지 C **10년**은 PITR이 아니라 **장기 보존(LTR)** 상한입니다.
 
 ---
 
