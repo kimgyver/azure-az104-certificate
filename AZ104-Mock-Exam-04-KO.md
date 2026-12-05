@@ -436,7 +436,7 @@ User1: 구독 Contributor, RG1 Reader. RG1에서 User1의 **유효** 권한은?
 ---
 
 ### 문제 27
-ARM 템플릿에서 모듈 `stgModule` 출력 `storageId`를 다른 리소스에서 참조합니다. 올바른 구문은?
+Bicep에서 모듈 `stgModule`이 출력 `storageId`를 내보냅니다. 다른 리소스에서 이 출력을 참조하는 올바른 구문은?
 
 - A. `stgModule.name.storageId`
 - B. `stgModule.outputs.storageId`
@@ -447,7 +447,7 @@ ARM 템플릿에서 모듈 `stgModule` 출력 `storageId`를 다른 리소스에
 
 **정답:** B
 
-**해설:** 중첩 모듈 출력은 **`모듈이름.outputs.출력이름`** 형식입니다.
+**해설:** Bicep 모듈 출력은 **`모듈이름.outputs.출력이름`**. ARM JSON이면 `[reference('배포이름').outputs.storageId.value]` 형태입니다.
 
 ---
 
@@ -564,7 +564,7 @@ Entra에서 새 사용자 계정 생성 권한을 **최소 권한**으로 부여
 ---
 
 ### 문제 35
-연결 템플릿 `aspDeployment`가 출력 `planId`(App Service Plan ID)를 내보냅니다. Web App `serverFarmId`에 넣을 표현은?
+ARM 템플릿에서 연결(linked) 배포 `aspDeployment`가 출력 `planId`(App Service Plan ID)를 내보냅니다. Web App `serverFarmId`에 넣을 표현은?
 
 - A. `[listKeys('aspDeployment', '2023-01-01').planId]`
 - B. `[resourceId('Microsoft.Web/serverfarms', 'aspDeployment')]`
@@ -575,7 +575,7 @@ Entra에서 새 사용자 계정 생성 권한을 **최소 권한**으로 부여
 
 **정답:** C
 
-**해설:** 연결 배포 출력은 **`[reference('배포이름').outputs.출력이름.value]`** 로 참조합니다.
+**해설:** ARM JSON에서 연결 배포 출력은 **`[reference('배포이름').outputs.출력이름.value]`**. Bicep이면 `모듈.outputs.planId` 형태입니다.
 
 ---
 
