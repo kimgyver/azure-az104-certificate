@@ -879,18 +879,18 @@ User1에 Role1·Role2. Role1 DataActions: `.../blobs/*`, NotDataActions: `delete
 ---
 
 ### 문제 55
-CSE로 IIS PowerShell 구성을 배포했습니다. VM **시작할 때마다** 같은 스크립트가 돌아야 합니다. 권장 방법은?
+Custom Script Extension으로 IIS 구성 PowerShell을 배포했습니다. VM **시작할 때마다** 같은 스크립트가 실행되어야 합니다. 권장 방법은?
 
-- A. 재시작마다 CSE 재배포
-- B. CSE 스크립트에서 **부팅 시 실행 Scheduled Task** 생성
-- C. 재시작 전 확장 timestamp 강제 갱신
+- A. 재시작마다 Custom Script Extension을 다시 배포
+- B. 확장 스크립트에서 **부팅 시 실행되는 Scheduled Task**를 생성
+- C. 재시작 전 확장 timestamp를 강제로 갱신
 - D. autoUpgradeMinorVersion=true
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** B
 
-**해설:** CSE는 기본 **1회** 실행입니다. 부팅마다 돌리려면 스크립트가 시작 트리거 예약 작업을 등록하는 패턴이 일반적입니다.
+**해설:** Custom Script Extension은 기본 **1회** 실행입니다. 부팅마다 돌리려면 스크립트가 시작 트리거 예약 작업(Scheduled Task)을 등록하는 패턴이 일반적입니다.
 
 ---
 
@@ -923,6 +923,18 @@ Load Balancer 상태 프로브가 백엔드 VM으로 보내는 트래픽의 **�
 **정답:** D
 
 **해설:** 서버는 **한 Storage Sync Service**에만 동시 등록됩니다. 이동하려면 먼저 unregister합니다.
+
+**Storage Sync Service란?** Azure File Sync의 **최상위 Azure 리소스**(동기화 허브). 파일 공유 자체가 아닙니다.
+
+대략 구조:
+- **Storage Sync Service** = 관리 허브 1개
+- 그 안에 **Sync Group**을 여러 개 둘 수 있음
+- Sync Group마다 **Azure 파일 공유 1개**(클라우드 엔드포인트) + 온프레 폴더(서버 엔드포인트)
+
+정리:
+- Windows 서버 ↔ Storage Sync Service = **등록은 하나만**
+- Storage Sync Service ↔ 파일 공유 = **여러 개 가능**(Sync Group으로)
+- 다른 Sync Service로 옮길 때 → **지금 등록 먼저 해제(D)**
 
 ---
 
@@ -970,7 +982,7 @@ Azure Backup **Standard** 정책 VM, 일일 백업 포함. **Instant restore** �
 
 **정답:** B
 
-**해설:** Standard 정책 instant restore는 **1~5일**(기본 2일)입니다. Enhanced는 더 긴 범위를 지원합니다.
+**해설:** Standard 정책 instant restore는 **1~5일**(기본 2일). Enhanced는 **1~30일**(기본 7일). 선택지 D는 Enhanced 범위입니다.
 
 ---
 
