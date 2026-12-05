@@ -556,7 +556,7 @@ WebApp1에 staging 슬롯, 프로덕션 트래픽 **20%**를 staging으로 라�
 ---
 
 ### 문제 33
-Azure Firewall RCG: RCG1(200), RCG2(150), RCG3(300). RCG2 네트워크 규칙과 일치하는 트래픽. RCG 우선순위와 무관한 **규칙 유형** 처리 순서는?
+Azure Firewall 정책에 규칙 컬렉션 그룹(**RCG**, Rule Collection Group)이 RCG1(우선순위 200), RCG2(150), RCG3(300) 있습니다. RCG2의 네트워크 규칙과 일치하는 트래픽이 도착했습니다. RCG 우선순위와 무관한 **규칙 유형** 처리 순서는?
 
 - A. RCG2 내 Network → Application → 다른 RCG
 - B. Application → Network → DNAT
@@ -567,7 +567,7 @@ Azure Firewall RCG: RCG1(200), RCG2(150), RCG3(300). RCG2 네트워크 규칙과
 
 **정답:** D
 
-**해설:** Firewall은 **DNAT → Network → Application** 순으로 유형을 처리한 뒤, 각 유형 안에서 RCG 우선순위를 적용합니다.
+**해설:** **RCG(Rule Collection Group)** = 방화벽 정책 안의 규칙 묶음(폴더). Firewall은 먼저 유형 순 **DNAT → Network → Application**으로 처리한 뒤, 각 유형 안에서 RCG 우선순위(숫자 작을수록 먼저)를 적용합니다. 시험 핵심은 유형 순서입니다.
 
 ---
 
