@@ -567,10 +567,7 @@ Entra에서 새 사용자 계정 생성 권한을 **최소 권한**으로 부여
 ---
 
 ### 문제 36
-Azure 파일 공유에 **사용자 ID로** 접근하게 하려 합니다. 조건은 다음과 같습니다.
-- 장치는 **Microsoft Entra에만 가입**되어 있다
-- 회사 **온프레미스 도메인 컨트롤러에는 연결하지 않는다**
-이 조건에 맞는 Azure Files **ID 원본(identity source)** 은?
+Azure Files에 ID 기반 인증을 켭니다. 사용자는 Microsoft Entra에 가입된 장치에서, 온프레미스 도메인 컨트롤러 없이 파일 공유에 접근해야 합니다. ID 원본은?
 
 - A. 스토리지 계정 액세스 키
 - B. 온프레미스 AD DS
@@ -581,12 +578,7 @@ Azure 파일 공유에 **사용자 ID로** 접근하게 하려 합니다. 조건
 
 **정답:** D
 
-**해설:** 정답은 **Microsoft Entra Kerberos**입니다. Kerberos를 **클라우드 Entra**가 처리하므로 온프레미스 도메인 컨트롤러가 필요 없습니다.
-
-오답:
-- **A** 액세스 키 → 계정 키 인증. 사용자 ID 기반이 아님
-- **B** 온프레미스 AD DS → 도메인 컨트롤러의 Kerberos 사용. DC 연결 필요
-- **C** Microsoft Entra Domain Services → 관리형 도메인(일종의 DC)에 조인·연결 필요. “DC 없이” 조건과 안 맞음
+**해설:** Entra 가입 + 온프레미스 도메인 컨트롤러 없음 → **Microsoft Entra Kerberos**(클라우드 Kerberos). AD DS·Entra Domain Services는 도메인(컨트롤러) 연결이 필요하고, 액세스 키는 ID 인증이 아닙니다.
 
 ---
 
