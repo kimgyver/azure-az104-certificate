@@ -521,6 +521,22 @@ Subnet2 UDR 다음 홉이 NVA VM1입니다. 트래픽이 VM1을 거치지 않고
 
 **해설:** NVA 중계에는 VM NIC **IP forwarding**이 켜져 있어야 합니다. 기본값은 타 목적지 패킷을 전달하지 않습니다.
 
+**상황 정리**
+- **UDR**(사용자 정의 경로): Subnet2 트래픽의 **다음 홉**을 VM1로 지정
+- **NVA**(Network Virtual Appliance): 방화벽·라우터 역할을 하는 VM. 남 앞으로 가는 패킷을 받아 다시 전달해야 함
+
+**IP forwarding이란?**  
+Azure NIC 기본값: **자기 IP로 온 패킷만** 받음.  
+목적지가 자신인 아닌 패킷은 버림.  
+NVA가 되려면 NIC에서 **IP forwarding(IP 전달)을 켜야** 그 패킷을 VM으로 넘김.
+
+- **A** — 먼저 확인할 것 (정답)
+- **B 추가 NIC** — NVA에 필수는 아님. 단일 NIC로도 중계 가능
+- **C 가용성 영역** — HA용. 라우팅/중계와 무관
+- **D Subnet2 NSG** — 막히면 증상은 다를 수 있으나, “UDR로 보냈는데 NVA가 안 받는” 1순위는 IP forwarding
+
+한 줄: **UDR로 NVA를 찍어도, NIC IP forwarding이 꺼져 있으면 중계가 안 된다.**
+
 ---
 
 ### 문제 32
