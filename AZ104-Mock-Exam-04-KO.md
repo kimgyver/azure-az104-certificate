@@ -497,6 +497,9 @@ Monitor Workbook을 공유합니다. 팀원이 열 때 매개 변수로 데이�
 
 **해설:** Workbook **Parameters**는 보는 사람이 값을 바꿔 쿼리·시각화를 필터링하는 입력입니다.
 
+**Azure Workbook이란?**  
+Azure Monitor의 **대화형 보고서**입니다. 메트릭, Log Analytics 로그, Resource Graph 등을 한 화면에 차트·표로 모아 두고 팀과 **공유**할 수 있습니다. 대시보드와 비슷하지만 쿼리·레이아웃을 더 자유롭게 꾸밀 수 있습니다.
+
 - **A Templates** — 재사용 가능한 Workbook **시작 템플릿/갤러리**. 공유 보고서에서 필터 입력칸을 만드는 기능이 아님
 - **B Parameters** — 드롭다운·텍스트 등 **입력 매개 변수**. 팀원이 값을 바꿔 데이터 범위를 거름 (정답)
 - **C Merge data source** — 여러 쿼리/데이터 소스 결과를 **합치거나 조인**. 사용자 필터 UI가 아님
