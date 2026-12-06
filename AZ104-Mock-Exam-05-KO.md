@@ -966,7 +966,12 @@ Azure Firewall에서 Network rule collection(우선순위 100)과 Application ru
 
 **정답:** B
 
-**해설:** Firewall은 **Network → Application → NAT** 순으로 유형별 평가가 먼저이며, 컬렉션 priority 숫자와는 별개입니다.
+**해설:** Azure Firewall은 **DNAT → Network → Application** 순서로 유형별로 먼저 평가합니다. 이 순서는 숫자 priority와 상관없이 고정입니다. 숫자 priority는 같은 유형 안에서만 순서를 정합니다.
+
+- **이 문제에서 일어나는 일:** Network 규칙(100)이 먼저 평가되고, TCP 443과 맞으면 바로 허용됩니다. 규칙은 맞는 것을 찾으면 멈추므로(terminating), Application 규칙(200)은 평가되지 않습니다.
+- **A가 틀린 이유:** 443이라고 Application 규칙이 먼저 평가되지 않습니다. Application 규칙은 Network 규칙에 맞지 않을 때 평가됩니다.
+- **C가 틀린 이유:** 규칙은 동시에 적용되지 않습니다. 처음 맞는 규칙에서 멈춥니다.
+- **D가 틀린 이유:** 결과만 보면 Network 규칙이 적용되는 것은 맞습니다. 하지만 이유는 priority 100이어서가 아니라 Network 유형이 Application보다 먼저이기 때문입니다.
 
 ---
 
