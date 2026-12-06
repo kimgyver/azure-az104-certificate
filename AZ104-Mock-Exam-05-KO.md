@@ -913,13 +913,12 @@ VNet 시스템 경로 10.0.0.0/16, UDR 10.0.0.0/24 → Virtual appliance, BGP 10
 
 **정답:** D
 
-**해설:** Sub1의 Owner 권한은 MG-Finance에서 **상속**받은 것입니다. 상속받은 Owner 권한을 잃지 않고 구독을 옮기려면, 옮길 대상인 MG-IT에서도 **Owner**여야 합니다. MG-IT에서 Contributor만 있으면 이동 후 Sub1에 대한 Owner 권한을 잃게 되므로 이동이 허용되지 않습니다.
+**해설:** Owner를 MG-Finance에서 **상속**받았다면, 구독을 옮길 대상 MG(MG-IT)에서도 **Owner**여야 합니다. 대상 MG에서 Contributor만 있으면 이동 후 Owner 권한을 잃기 때문에 이동할 수 없습니다.
 
-- **규칙 요약:** 구독을 옮기려면 구독에서 역할 할당을 바꿀 수 있는 권한(Owner)이 필요하고, 원래 MG와 대상 MG에는 쓰기 권한이 필요합니다. Owner가 구독에 **직접 할당**된 경우에는 대상 MG에서 Contributor나 Management Group Contributor만 있어도 됩니다. 반면 Owner가 **상속**된 경우에는 대상 MG에서도 Owner여야 합니다.
-- **A가 틀린 이유:** Contributor만 있으면 이동 후 Owner 권한을 잃게 됩니다. Owner가 상속된 상황에서는 허용되지 않습니다.
-- **B가 틀린 이유:** 대상 MG에 대한 권한도 필요합니다. 구독 Owner만으로는 이동할 수 없습니다.
-- **C가 틀린 이유:** 루트 MG는 이동 권한 검사가 면제되는 특별한 경우일 뿐입니다. MG-IT가 루트여야 한다는 조건은 아닙니다.
-- **D가 맞는 이유:** 상속된 Owner 권한을 유지하려면 MG-IT에서도 Owner여야 합니다.
+- **참고:** Owner가 구독에 **직접 할당**된 경우에는 대상 MG에서 Contributor만 있어도 옮길 수 있습니다.
+- **A:** Contributor만 있으면 Owner를 잃으므로 틀립니다.
+- **B:** 대상 MG에 대한 권한도 필요하므로 틀립니다.
+- **C:** MG-IT가 루트일 필요는 없으므로 틀립니다.
 
 ---
 
