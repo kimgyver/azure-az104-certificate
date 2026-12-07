@@ -468,12 +468,12 @@ ACI에서 일회성 배치 작업을 실행합니다. 컨테이너가 **성공 �
 ---
 
 ### 문제 29
-Firewall Policy: 부모 TI 모드 **Alert**. 자식에서 악성 IP·도메인 트래픽을 **차단**하려 합니다. 자식에서 설정 가능한 모드는?
+Firewall Policy: 부모 TI 모드 **Alert**. 자식 정책에서 악성 IP·도메인 트래픽을 **차단**하려면 TI 모드를 무엇으로 설정해야 합니까?
 
-- A. Alert만(부모와 동일)
-- B. Off / Alert / Alert and deny 자유 설정
-- C. Alert and deny만
-- D. Off / Alert / Alert and deny 모두
+- A. Alert로 설정(부모와 동일)
+- B. Off·Alert·Alert and deny 중 자유롭게 설정
+- C. Alert and deny로 설정
+- D. Off로 설정
 
 **도메인:** Implement and manage virtual networking
 
@@ -523,11 +523,11 @@ Subnet2 UDR 다음 홉이 NVA VM1입니다. 트래픽이 VM1을 거치지 않고
 
 **상황 정리**
 - **UDR**(사용자 정의 경로): Subnet2 트래픽의 **다음 홉**을 VM1로 지정
-- **NVA**(Network Virtual Appliance): 방화벽·라우터 역할을 하는 VM. 남 앞으로 가는 패킷을 받아 다시 전달해야 함
+- **NVA**(Network Virtual Appliance): 방화벽·라우터 역할을 하는 VM. 다른 목적지로 가는 패킷을 받아 다시 전달해야 함
 
 **IP forwarding이란?**  
 Azure NIC 기본값: **자기 IP로 온 패킷만** 받음.  
-목적지가 자신인 아닌 패킷은 버림.  
+목적지가 자신이 아닌 패킷은 버림.  
 NVA가 되려면 NIC에서 **IP forwarding(IP 전달)을 켜야** 그 패킷을 VM으로 넘김.
 
 - **A** — 먼저 확인할 것 (정답)
@@ -620,12 +620,12 @@ Azure Files에 ID 기반 인증을 켭니다. 사용자는 Microsoft Entra에 �
 ---
 
 ### 문제 37
-아카이브 계층 데이터 500GB, 45일 전 아카이브 이동. **즉시** 읽기 가능하게 하되 **비용 최소화**. 리하이드레이션 방법은?
+아카이브 계층 데이터 500GB, 45일 전 아카이브로 이동. 아카이브 데이터는 바로 읽을 수 없으므로 **가능한 한 빨리** 읽을 수 있게 하되 **비용을 최소화**하려 합니다. 리하이드레이션 방법은?
 
-- A. 수명 주기 정책으로 Hot
-- B. Copy Blob으로 Hot에 새 블로브
-- C. Set Blob Tier API High→Hot
-- D. Set Blob Tier로 Standard→Cool 먼저
+- A. 수명 주기 관리 정책으로 Hot 계층 이동
+- B. Copy Blob으로 Hot 계층에 새 블롭 만들기
+- C. Set Blob Tier로 우선순위(High)를 지정해 Hot 계층 이동
+- D. Set Blob Tier로 Cool 계층 먼저 이동
 
 **도메인:** Implement and manage storage
 
@@ -740,18 +740,18 @@ Deny Policy를 할당합니다. **기존** 리소스 영향은 테스트하되 �
 ---
 
 ### 문제 44
-App Service 사용자 지정 도메인 `www.contoso.com` 추가. 루트 `contoso.com` 소유권 DNS 확인. 추가할 레코드는?
+App Service에 사용자 지정 도메인 `www.contoso.com`을 추가하려 합니다. 도메인 소유권 확인을 위해 DNS에 추가할 레코드는?
 
 - A. 호스트 `asuid` CNAME, 값 App Service 기본 호스트명
 - B. 호스트 `verify` TXT, 값 앱 이름
 - C. 호스트 `asuid` MX, 값 구독 ID
-- D. 호스트 `asuid` TXT, 값 Azure 도메인 확인 ID
+- D. 호스트 `asuid.www` TXT, 값 Azure 도메인 확인 ID
 
 **도메인:** Deploy and manage Azure compute resources
 
 **정답:** D
 
-**해설:** 확인용 TXT **`asuid`**에 포털의 **domain verification ID**를 넣습니다.
+**해설:** 소유권 확인용 TXT 레코드의 호스트는 **`asuid.<하위 도메인>`**입니다. `www.contoso.com`이면 **`asuid.www`**이고, 값은 포털에 표시된 **domain verification ID**입니다.
 
 ---
 

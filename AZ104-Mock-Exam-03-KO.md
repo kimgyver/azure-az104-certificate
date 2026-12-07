@@ -486,18 +486,18 @@ User1에게 container1 블로브만 읽기. Storage Blob Data Reader 범위는?
 ---
 
 ### 문제 31
-ASG-Web(VNet1의 VM1·VM2). ASG-DB를 NSG 규칙 대상으로 쓰려면 ASG-DB 멤버는?
+VNet1에 VM1·VM2가 있고 ASG-Web에 속합니다. NSG 규칙에서 ASG-DB를 대상으로 쓰려 할 때, ASG-DB에 넣을 수 있는 VM은?
 
-- A. East US의 아무 VM
+- A. East US 리전의 아무 VM
 - B. VNet1의 VM만
-- C. VM3만
+- C. VNet2의 VM3만
 - D. 구독의 아무 VM
 
 **도메인:** Implement and manage virtual networking
 
 **정답:** B
 
-**해설:** 같은 ASG/규칙의 NIC는 **같은 VNet**.
+**해설:** ASG에 속하는 NIC는 **모두 같은 VNet**에 있어야 합니다. 그래서 ASG-DB에도 VNet1의 VM만 넣을 수 있습니다.
 
 ---
 
@@ -529,7 +529,7 @@ VM 모든 권한 중 **삭제만 제외**하는 커스텀 역할 구성은?
 
 **정답:** D
 
-**해설:** Actions `*` + NotActions delete. Deny assignment는 사용자가 직접 잘 못 만듦.
+**해설:** Actions `virtualMachines/*`로 VM 관련 작업을 모두 허용한 뒤, NotActions `virtualMachines/delete`로 삭제만 뺍니다. Deny assignment는 사용자가 직접 만드는 기능이 아니므로 이 방법이 아닙니다.
 
 ---
 
@@ -737,7 +737,7 @@ Azure Backup으로 백업 가능한 파일 공유는?
 
 **정답:** D
 
-**해설:** Azure Backup Files = **SMB만** (NFS 미지원).
+**해설:** Azure Backup으로 정식 지원되는 파일 공유는 **SMB 파일 공유**입니다. NFS 파일 공유는 스냅샷 백업이 비공개 미리 보기(private preview) 단계이고, 볼트 백업은 아직 지원되지 않습니다. 시험에서는 SMB만 정답으로 봅니다.
 
 ---
 
@@ -762,7 +762,7 @@ Azure Backup으로 백업 가능한 파일 공유는?
 
 - A. 즉시 삭제
 - B. 14일로 단축
-- C. 원래 정책 30일로 맞춤
+- C. 정책 변경 시점부터 14일 후 삭제
 - D. **60일 유지**
 
 **도메인:** Monitor and maintain Azure resources

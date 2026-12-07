@@ -86,7 +86,7 @@ NSG 인바운드: Rule1(100) Allow TCP 443 from 10.0.0.0/8, Rule2(200) Deny TCP 
 ---
 
 ### 문제 6
-Admin1은 RG1의 Contributor입니다. VM1에 CanNotDelete 잠금을 걸려면?
+Admin1은 RG1의 Contributor입니다. RG1에 있는 VM1에 CanNotDelete 잠금을 걸려면?
 
 - A. RG1에 Owner를 할당한다
 - B. RG1에 CanNotDelete 잠금을 만든다
@@ -294,7 +294,7 @@ Azure Files 스냅샷 백업에서 파일 공유당 스냅샷 최대 개수는?
 ---
 
 ### 문제 19
-Staging에 배포되면 워밍업 후 **자동으로 production과 스왑**되게 하려면?
+Windows App Service 웹앱에서 staging 슬롯에 배포하면 워밍업 후 **자동으로 production과 스왑**되게 하려면?
 
 - A. Auto swap, target = staging
 - B. Auto swap, target = production
@@ -310,7 +310,7 @@ Staging에 배포되면 워밍업 후 **자동으로 production과 스왑**되�
 ---
 
 ### 문제 20
-User1은 RG1 Contributor입니다. 스토리지에 CanNotDelete 잠금을 걸려면?
+User1은 RG1 Contributor입니다. RG1의 스토리지 계정 storage1에 CanNotDelete 잠금을 걸려면?
 
 - A. 구독에 Contributor를 더 준다
 - B. Storage Account Contributor를 준다
@@ -449,7 +449,7 @@ Bicep에서 루프 + `createStorage` 조건으로 스토리지를 배포하는 �
 
 **정답:** C
 
-**해설:** 관리 디스크. Classic은 비관리. `managed=true`가 답이 아님.
+**해설:** 관리 디스크를 쓰는 가용성 집합은 `sku.name`을 **Aligned**로 설정합니다. Classic은 비관리 디스크용입니다.
 
 ---
 
@@ -891,10 +891,9 @@ User1: 구독 Contributor + RG1 Reader. RG1 리소스에 대한 유효 권한은
 - A. 충돌로 권한 없음
 - B. Contributor
 - C. Reader만
-- D. Contributor와 Reader를 합친 별도 권한 집합(실질은 Contributor)
+- D. RG1의 Reader 할당이 구독 권한을 덮어써서 Reader만
 
-**도메인:** Manage Azure identities and governance  
-*(정답 해설: 가산 모델 → 실질 Contributor)*
+**도메인:** Manage Azure identities and governance
 
 **정답:** B
 

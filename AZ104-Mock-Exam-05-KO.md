@@ -23,7 +23,7 @@
 ---
 
 ### 문제 2
-ARM/Bicep 배포에서 부모 템플릿이 자식 모듈 `stgModule`을 호출했습니다. 자식 모듈이 출력한 `storageEndpoint` 값을 부모에서 참조하는 올바른 구문은?
+Bicep 배포에서 부모 파일이 자식 모듈 `stgModule`을 호출했습니다. 자식 모듈이 출력한 `storageEndpoint` 값을 부모에서 참조하는 올바른 구문은?
 
 - A. `reference(stgModule).storageEndpoint`
 - B. `stgModule.storageEndpoint`
@@ -474,7 +474,7 @@ Entra ID에서 Windows 11 디바이스를 규칙에 따라 자동으로 멤버�
 - **문제가 묻는 것:** ACR 하나 안에 `team-a/app1`, `team-b/app2` 같은 리포지토리가 여러 개 있을 때, Team A에게는 `team-a/app1`만 push/pull 하도록 허용하는 방법입니다.
 - **Scope map이란?** "어떤 리포지토리에 어떤 작업을 허용하는가"를 적어 둔 권한 목록입니다. 예: `team-a/app1`에 `content/read`(pull), `content/write`(push)를 허용합니다.
 - **토큰(token)이란?** scope map에 연결되는 로그인 자격 증명입니다. 토큰 이름과 비밀번호를 만들어 Team A에게 주면, `docker login`으로 로그인한 뒤 scope map에 적힌 리포지토리에만 접근할 수 있습니다. 비밀번호에는 만료일을 설정할 수 있습니다.
-- **요금제:** 리포지토리 범위 권한 기능은 Premium 레지스트리에서 사용할 수 있습니다.
+- **요금제:** 리포지토리 범위 토큰은 Basic, Standard, Premium 모든 레지스트리에서 쓸 수 있습니다. 다만 토큰과 scope map의 개수 한도는 요금제마다 다릅니다.
 - **A가 틀린 이유:** Contributor는 레지스트리 전체를 관리할 수 있는 권한이라 범위가 너무 넓습니다.
 - **B가 틀린 이유:** AcrPull은 레지스트리 전체 리포지토리를 pull 할 수 있고, push 권한은 없습니다. 특정 리포지토리만 제한할 수 없습니다.
 - **C가 틀린 이유:** 팀별로 ACR을 따로 만들면 목적은 달성되지만 비용과 관리가 늘어납니다. 문제는 **단일 ACR**을 유지하라는 조건입니다.
@@ -482,7 +482,7 @@ Entra ID에서 Windows 11 디바이스를 규칙에 따라 자동으로 멤버�
 ---
 
 ### 문제 29
-Azure Service Health에서 **Health History**를 포털에 표시하는 기간(리소스 비활성화 이후 포함)은?
+Azure Service Health의 **Health History**(이미 해결된 서비스 이벤트 기록)를 포털에서 조회할 수 있는 기간은?
 
 - A. 365일
 - B. 30일
@@ -633,7 +633,7 @@ ASG-Web에 Subnet1의 NIC가 이미 연결되어 있습니다. **같은 VNet**�
 ---
 
 ### 문제 38
-Microsoft Entra 자격 증명으로 서명하는 SAS 중 보안상 가장 권장되는 형태는?
+스토리지 계정 키 대신 Microsoft Entra ID 자격 증명으로 만드는 SAS 형태는?
 
 - A. Service SAS
 - B. User delegation SAS

@@ -82,7 +82,16 @@ Azure Backup으로 Azure Files **Vault-Standard** 복구 계층을 씁니다. �
 
 **정답:** A
 
-**해설:** Vault-Standard는 **전체 파일 공유를 대체 위치로만** 복원합니다. 원본 위치 복원·파일 단위 복원은 지원하지 않습니다.
+**해설:** Vault-Standard 계층(볼트에 저장된 복구 지점)은 **전체 파일 공유를 대체 위치로만** 복원할 수 있습니다. 파일 단위 복구는 지원하지 않습니다.
+
+- **Recovery Services 볼트와 계층의 차이:** 같은 볼트 안에서도 Azure Files 백업은 **스냅샷 계층**과 **Vault-Standard 계층**으로 나뉩니다. 파일 단위 복구(Item-level recovery)는 **스냅샷 계층**에서만 가능합니다. Vault-Standard에는 이 기능이 없습니다.
+- **스냅샷 계층:** 복구 지점이 파일 공유 바로 옆(같은 스토리지 계정)에 있어서 빠르고 쉽게 복구할 수 있습니다. 전체 공유뿐 아니라 파일·폴더 단위 복구도 원본 위치와 대체 위치 모두 가능합니다.
+- **Vault-Standard 계층:** 복사본이 볼트에 저장되어 있어서 데이터를 볼트에서 다시 가져와야 합니다. 그래서 복구 과정이 더 깁니다. 전체 공유 복원만 가능하며, **볼트에 있는 복구 지점은 대체 위치로만** 복원합니다. 원본 위치로 복원하려면 스냅샷 복구 지점을 골라야 합니다.
+- **보기별 정리:**
+  - A: 정답입니다. 볼트에 저장된 복구 지점은 대체 위치로만 전체 공유를 복원합니다.
+  - B: 파일 단위 복구가 Vault-Standard에서 안 되므로 틀립니다.
+  - C: 파일 단위 복구가 안 되므로 틀립니다.
+  - D: 원본 위치 복원은 스냅샷 복구 지점이 있어야 하므로, Vault-Standard 복구 지점만으로는 맞지 않습니다.
 
 ---
 
@@ -132,10 +141,18 @@ Premium SSD로 OS 디스크와 데이터 디스크를 연결했습니다. Azure�
 
 **해설:** Premium SSD 기본값은 OS 디스크 **ReadWrite**, 데이터 디스크 **ReadOnly** 입니다.
 
+- **캐싱 모드 3가지:**
+  - **None:** 캐시를 쓰지 않습니다. 읽기와 쓰기 모두 디스크로 직접 갑니다.
+  - **ReadOnly:** 읽기만 캐시합니다. 쓰기는 디스크로 바로 가므로 데이터가 캐시에만 남는 위험이 없습니다.
+  - **ReadWrite:** 읽기와 쓰기를 모두 캐시합니다. 쓰기가 캐시에 먼저 저장되므로 빠르지만, 캐시에만 있던 데이터는 VM이 갑자기 꺼지면 손실될 수 있습니다.
+- **OS 디스크가 ReadWrite인 이유:** OS 디스크는 부팅할 때 읽기가 많고, 평소에도 쓰기가 작고 자주 발생합니다. 캐시를 쓰면 부팅과 실행이 빨라지고, OS 디스크 손상 위험은 상대적으로 작게 봅니다. 그래서 Azure는 OS 디스크 기본값을 ReadWrite로 둡니다.
+- **데이터 디스크가 ReadOnly인 이유:** 데이터 디스크는 앱 데이터가 저장되는 곳입니다. 쓰기 데이터가 캐시에만 있다가 손실되면 안 되므로, 기본값은 쓰기를 캐시하지 않는 ReadOnly입니다.
+- **OS 디스크도 ReadOnly가 될 수 있나?** 가능합니다. 다만 Azure 기본값은 ReadWrite입니다. 이 문제에서 묻는 것은 "기본값"이므로 ReadWrite가 정답입니다.
+
 ---
 
 ### 문제 9
-같은 container group에 C1(요청 1 vCPU·2 GiB), C2(요청 2 vCPU·4 GiB)를 두고 limit를 지정하지 않았습니다. C1이 사용할 수 있는 최대 CPU·메모리는?
+같은 container group에 컨테이너 C1(요청 1 vCPU·2 GiB)과 컨테이너 C2(요청 2 vCPU·4 GiB)를 배치했고, 둘 다 limit는 지정하지 않았습니다. C1이 사용할 수 있는 최대 CPU·메모리는?
 
 - A. 3 CPU / 6 GB
 - B. 2 CPU / 4 GB
@@ -147,6 +164,15 @@ Premium SSD로 OS 디스크와 데이터 디스크를 연결했습니다. Azure�
 **정답:** C
 
 **해설:** limit가 없으면 컨테이너 최대 사용량은 **request와 동일**하므로 C1은 1 vCPU·2 GiB입니다.
+
+- **문제가 묻는 것:** 하나의 container group 안에 컨테이너 두 개(C1, C2)가 있습니다. 각 컨테이너에 "요청량(request)"만 적고 "상한(limit)"은 적지 않았습니다. 그럼 C1이 최대 얼마까지 쓸 수 있는지를 묻습니다.
+- **요청량(request)과 상한(limit):** request는 컨테이너에 **미리 잡아 두는 양**이고, limit는 컨테이너가 쓸 수 있는 **최대 양**입니다.
+- **limit를 안 주면:** 자원마다 따로 계산하며, limit가 그 자원의 request와 같아집니다. C1의 CPU request(1 vCPU)가 CPU 상한이 되고, 메모리 request(2 GiB)가 메모리 상한이 됩니다. 그래서 C2가 놀고 있어도 C1은 1 vCPU·2 GiB까지만 씁니다. C2의 request는 계산에 넣지 않습니다.
+- **보기별 정리:**
+  - A: 3 CPU / 6 GB는 group 전체 request의 합(C1 + C2)입니다. C1 하나의 최대치가 아닙니다.
+  - B: C2의 request입니다. C1의 값이 아닙니다.
+  - C: 정답입니다. C1의 request와 같고, limit가 없으므로 최대치도 같습니다.
+  - D: ACI는 limit를 주지 않으면 request가 상한이 됩니다. 지역 상한까지 무제한으로 쓸 수 있는 구조가 아닙니다.
 
 ---
 
@@ -162,7 +188,13 @@ VM 간 통신 지연을 줄이면서 랙·유지보수 단위 장애에는 격�
 
 **정답:** B
 
-**해설:** **Availability set**은 업데이트·장애 도메인으로 VM을 나누며, AZ 수준의 데이터센터 격리 SLA는 제공하지 않습니다.
+**해설:** **Availability set**은 한 데이터센터 안에서 VM을 **장애 도메인**(랙·전원·네트워크 단위)과 **업데이트 도메인**(계획된 유지보수 단위)으로 나눕니다. VM이 한 데이터센터 안에 있으므로 VM 간 통신 지연이 짧습니다. 데이터센터 전체 장애까지 막을 필요가 없으므로 이 구성이 맞습니다.
+
+- **장애 도메인(Fault domain):** 같은 랙이나 같은 전원·네트워크를 쓰는 VM 묶음입니다. 한 랙에 장애가 나도 다른 랙의 VM은 살아 있습니다.
+- **업데이트 도메인(Update domain):** Azure가 호스트를 유지보수할 때 한 번에 재시작하는 VM 묶음입니다. 한 묶음만 꺼지고 나머지는 계속 돌아갑니다.
+- **A가 틀린 이유:** 가용성 영역(AZ)은 같은 리전 안에서도 **서로 다른 데이터센터**에 VM을 나눕니다. 데이터센터 단위 격리가 가능하지만, 문제는 그 수준까지 필요 없다고 했습니다. 또 데이터센터가 나뉘면 VM 간 지연이 AS보다 길어질 수 있습니다.
+- **C가 틀린 이유:** 구성 없이 배포하면 한 랙이나 유지보수 때 VM이 함께 꺼질 수 있습니다. 격리 요구를 만족하지 못합니다.
+- **D가 틀린 이유:** Proximity placement group(PPG)은 VM을 **가깝게 모아서** 지연을 줄이는 기능입니다. 장애 격리 기능은 없습니다. AS 없이 PPG만 쓰면 격리 요구를 만족하지 못합니다.
 
 ---
 
@@ -179,6 +211,17 @@ Application Gateway에서 `/images/*` 경로가 기본 풀로만 가고, **Image
 **정답:** D
 
 **해설:** URL 경로별 라우팅에는 **path-based** 규칙과 URL path map이 필요합니다. Basic 규칙만으로는 경로 분기가 되지 않습니다.
+
+- **문제가 묻는 것:** Application Gateway에 들어온 요청 중 `/images/...` 경로를 이미지 전용 서버 풀(ImageServerPool)로 보내고 싶은데, 지금은 전부 기본 풀로 가고 있습니다. 이 규칙을 어떻게 바꿔야 하는지 묻습니다.
+- **Basic 규칙:** 리스너로 들어온 요청을 **무조건 한 백엔드 풀**로 보냅니다. URL 경로를 보지 않으므로 `/images/*`도 기본 풀로 갑니다.
+- **Path-based 규칙:** **URL path map**을 씁니다. 경로마다 보낼 풀을 정합니다. 예를 들면 다음과 같습니다.
+  - `/images/*` → ImageServerPool
+  - 그 밖의 모든 경로 → 기본 풀
+- **보기별 정리:**
+  - A: Basic 규칙을 하나 더 만들어도 경로를 나눌 수 없습니다. 같은 리스너 안에서는 경로 기준의 분기가 생기지 않습니다.
+  - B: Health probe는 서버가 살아 있는지 확인하는 설정입니다. 요청이 그 풀로 가지도 않으므로 경로 문제를 해결하지 못합니다.
+  - C: Multi-site 리스너는 **호스트 이름**(예: `shop.com`, `img.com`)으로 나누는 방식입니다. 경로(`/images/*`)로 나누지 않습니다.
+  - D: 정답입니다. Path-based로 바꾸고 path map에 `/images/*` 규칙을 추가해야 합니다.
 
 ---
 
@@ -338,7 +381,7 @@ Azure Files가 **Microsoft Entra Domain Services** 인증을 쓰는 중입니다
 
 **정답:** C
 
-**해설:** 스토리지 계정당 identity source는 **하나**이므로, AD DS로 전환 전 **Entra DS 인증을 끄**야 합니다.
+**해설:** 스토리지 계정당 identity source는 **하나**이므로, AD DS로 전환 전 **Entra DS 인증을 꺼야** 합니다.
 
 ---
 
@@ -391,7 +434,7 @@ App Service 앱 설정이 Key Vault **참조**로 시크릿을 가져오고, 특
 ---
 
 ### 문제 25
-ARM 템플릿에서 조건 `deployStorage`가 참일 때만 Blob 서비스 **primary endpoint**를 출력하고, 거짓이면 빈 문자열을 내보냅니다. output 값 식은?
+Bicep 템플릿에서 조건 `deployStorage`가 참일 때만 Blob 서비스 **primary endpoint**를 출력하고, 거짓이면 빈 문자열을 내보냅니다. output 값 식은?
 
 - A. `if(deployStorage) storageAccount... else ''`
 - B. `storageAccount... ?? ''`
@@ -402,7 +445,11 @@ ARM 템플릿에서 조건 `deployStorage`가 참일 때만 Blob 서비스 **pri
 
 **정답:** C
 
-**해설:** 조건부 값은 Bicep/ARM **삼항 연산자** `condition ? trueValue : falseValue` 형태로 작성합니다.
+**해설:** Bicep에서 조건부 값은 **삼항 연산자** `condition ? trueValue : falseValue`로 씁니다. 조건이 참이면 Blob 엔드포인트를, 거짓이면 빈 문자열을 출력합니다.
+
+- **A가 틀린 이유:** `if(...) ... else ...`는 Bicep 문법이 아닙니다. 조건부 값은 삼항 연산자로 씁니다.
+- **B가 틀린 이유:** `??`는 값이 없을 때 대체값을 주는 연산자입니다. `deployStorage` 조건을 보지 않으므로 틀립니다.
+- **D가 틀린 이유:** `&&`는 참/거짓 값을 반환하는 논리 연산자입니다. 엔드포인트 문자열을 출력하지 못합니다.
 
 ---
 
@@ -423,7 +470,7 @@ Azure Monitor **Workbook**에서 구독 VM 목록과 location·tags를 한 화�
 ---
 
 ### 문제 27
-중첩 배포에서 모듈 `storageModule`이 출력한 `storageEndpoint`를 상위 템플릿 변수에 넣습니다. 올바른 참조 구문은?
+Bicep 배포에서 모듈 `storageModule`이 출력한 `storageEndpoint`를 상위 파일에서 참조합니다. 올바른 구문은?
 
 - A. `outputs.storageModule.storageEndpoint`
 - B. `storageModule.outputs.storageEndpoint`
@@ -503,7 +550,7 @@ Site-to-Site VPN에서 BGP를 사용합니다. 특정 서브넷 VM이 온프레�
 ---
 
 ### 문제 32
-Blob **container1**의 객체를 서드 파티에 **읽기만** 허용하고, 만료와 최소 권한을 맞추려 합니다. 권장 SAS 유형은?
+Blob **container1**의 객체를 서드 파티에 **읽기만** 허용하고, 만료와 최소 권한을 맞추려 합니다. 스토리지 **계정 키를 쓰지 않고** Microsoft Entra ID 자격 증명으로 만드는 방식을 권장한다면 어떤 SAS 유형입니까?
 
 - A. User delegation SAS
 - B. Service SAS + stored access policy
@@ -514,7 +561,12 @@ Blob **container1**의 객체를 서드 파티에 **읽기만** 허용하고, �
 
 **정답:** A
 
-**해설:** Entra ID·RBAC와 연계된 **user delegation SAS**가 시간 제한·최소 권한에 유리합니다.
+**해설:** **User delegation SAS**는 Microsoft Entra ID 자격 증명으로 서명하므로 계정 키가 필요 없습니다. 최대 7일까지 만료를 설정할 수 있고, 읽기만 허용하는 등 최소 권한을 줄 수 있습니다.
+
+- **B도 만료와 최소 권한을 줄 수 있습니다.** Stored access policy에 만료 시간과 읽기 권한을 넣을 수 있고, 정책을 지우면 접근을 취소할 수 있습니다. 다만 계정 키로 서명하므로 키 관리가 필요하고, Entra ID 자격 증명을 쓰는 방식이 아닙니다.
+- **B를 고려해야 하는 경우:** 7일보다 긴 만료가 필요하면 user delegation SAS로는 어렵고, B를 씁니다.
+- **C가 틀린 이유:** Service SAS는 계정 키로 서명합니다. 저장된 access policy가 없으면 취소하기 어렵습니다.
+- **D가 틀린 이유:** Account SAS는 계정 전체 범위를 다룹니다. 컨테이너 하나만 주려는 요구에 맞지 않습니다.
 
 ---
 

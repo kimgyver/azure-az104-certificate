@@ -86,7 +86,7 @@ Archive 계층 블로브(10GB 미만)를 긴급히 리하이드레이션해야 �
 ---
 
 ### 문제 6
-여러 스토리지 계정의 리소스 로그를 Log Analytics로 보내며, 진단 설정에서 **범주 그룹**을 쓰려 합니다. 사용 가능한 범주 그룹 두 개는? (정답 2개에 해당)
+여러 스토리지 계정의 리소스 로그를 Log Analytics로 보내며, 진단 설정에서 **범주 그룹**을 쓰려 합니다. 사용 가능한 범주 그룹 두 개를 모두 고른 보기는?
 
 - A. operational 및 administrative
 - B. security 및 performance
@@ -97,7 +97,7 @@ Archive 계층 블로브(10GB 미만)를 긴급히 리하이드레이션해야 �
 
 **정답:** D
 
-**해설:** 진단 설정의 범주 그룹은 **`allLogs`**, **`audit`**. (포털/문서에 `auditLogs`로 보이는 경우도 있으나 이 문항 정답은 allLogs and audit.)
+**해설:** 진단 설정의 범주 그룹은 **`allLogs`**와 **`audit`**입니다. 나머지 보기의 이름은 진단 설정의 범주 그룹이 아닙니다.
 
 ---
 
@@ -425,7 +425,7 @@ Azure Service Health **Health History**에서 비활성 이벤트는 얼마나 �
 Standard LB 상태 프로브가 모두 unhealthy입니다. 앱은 정상이고 포트도 맞습니다. NSG가 허용해야 하는 **프로브 원본 IP**는?
 
 - A. 10.0.0.0/8
-- B. AzureLoadBalancer 서비스 태그
+- B. Internet 서비스 태그
 - C. 168.63.129.16
 - D. LB 프론트엔드 IP
 
@@ -433,7 +433,7 @@ Standard LB 상태 프로브가 모두 unhealthy입니다. 앱은 정상이고 �
 
 **정답:** C
 
-**해설:** 상태 프로브 원본 **168.63.129.16**. (AzureLoadBalancer 태그가 이를 나타내지만, 문항은 IP.)
+**해설:** 상태 프로브의 원본 IP는 **168.63.129.16**입니다. 이 IP를 NSG에서 허용해야 합니다. (`AzureLoadBalancer` 서비스 태그도 같은 대상을 가리키지만, 이 문항은 IP를 묻습니다.)
 
 ---
 
@@ -566,7 +566,7 @@ Cost Analysis에서 Azure **서비스별** 상위 비용 기여자를 보려면?
 ---
 
 ### 문제 36
-새 구독이 루트 대신 **MG-Onboarding**에 들어가게 기본 관리 그룹을 설정하려 합니다. 필요한 기본 제공 역할은?
+새 구독이 루트 대신 **MG-Onboarding**에 들어가게 기본 관리 그룹을 설정하려 합니다. 최소 권한으로 필요한 기본 제공 역할은?
 
 - A. Hierarchy Settings Administrator
 - B. Microsoft Entra Global Administrator
