@@ -434,7 +434,7 @@ Azure Storage Account의 **Archive** 계층에 블록 Blob이 있습니다. 수�
 
 ### 문제 29
 
-메트릭 경고 규칙이 **상태 저장(stateful)** 으로 구성되어 있습니다. CPU 사용량이 임계값을 초과하고 이 상태가 3시간 동안 지속된 후 정상으로 돌아옵니다. 이 기간 동안 Action Group이 몇 번 트리거됩니까?
+메트릭 경고 규칙이 **상태 저장(stateful)** 으로 구성되어 있습니다. CPU 사용량이 임계값을 초과하고 이 상태가 3시간 동안 지속된 후 정상으로 돌아옵니다. 이 기간 동안 Action Group이 몇 번 **트리거(시작)** 됩니까?
 
 - A. 평가 간격마다 한 번(예: 5분마다)
 - B. 3번 — 매시간 한 번씩
@@ -443,7 +443,16 @@ Azure Storage Account의 **Archive** 계층에 블록 Blob이 있습니다. 수�
 
 **정답: C**
 
-**해설:** **상태 저장(stateful)** 메트릭 경고는 현재 경고 상태(Fired 또는 Resolved)를 추적합니다. 임계값이 처음 초과되면 경고가 발생하고 Action Group이 한 번 트리거됩니다. CPU가 임계값을 초과하는 동안에는 상태가 변경되지 않으므로 후속 평가에서 Action Group이 다시 트리거되지 않습니다. 두 번째 Action Group 트리거는 경고가 해결될 때(CPU가 임계값 아래로 떨어질 때)만 발생합니다. 상태 비저장 경고는 반대로 조건이 충족되는 모든 평가 간격에서 Action Group을 트리거합니다.
+**해설:** Microsoft Learn 표현을 그대로 나누면 이렇습니다.
+
+1. **Fired(발생):** 경고가 조건에 맞으면 **associated action group을 시작(initiate)** 합니다. → Action Group **트리거 1번**
+2. **Fired 유지 중:** Stateful은 조건이 계속 맞아도 **다시 fire하거나 추가 action을 트리거하지 않습니다.**
+3. **Resolved(해제):** 문서는 “Action Group을 다시 트리거한다”고 쓰지 **않습니다.** 대신  
+   > resolved notification을 **webhooks or email**로 보낸다  
+   라고만 적습니다. 즉 해제 시에는 **이메일·웹훅 해결 알림**이 가는 것이고, SMS·런북·Functions 등 Action Group **전체**가 다시 돈다고 단정할 수 없습니다.
+
+따라서 “Action Group이 몇 번 **트리거**되나?”의 답은 **C(한 번, Fired 때)** 입니다.  
+보기 D는 해제 시 이메일/웹훅 알림까지 “AG 트리거 2번”으로 센 해석이라, 문서 표현과 맞지 않습니다.
 
 ---
 
