@@ -373,7 +373,7 @@ You create a new Azure VM backup policy using the Enhanced sub-type with a backu
 
 **Answer: B**
 
-**Explanation:** With the Enhanced backup policy, the default instant recovery snapshot retention is 7 days regardless of backup frequency (2/4/6/8/12/24 hours). Instant recovery snapshots are stored locally to enable fast restores before data is transferred to the Recovery Services vault for long-term retention.
+**Explanation:** With the Enhanced backup policy, the default instant recovery snapshot retention is **7 days** regardless of backup frequency (**4/6/8/12/24 hours**). The shortest hourly interval is **4 hours** (2 hours is not supported). Instant recovery snapshots are stored locally to enable fast restores before data is transferred to the Recovery Services vault.
 
 ---
 

@@ -178,13 +178,13 @@ An organisation uses **Microsoft Entra ID Free**. An administrator wants to crea
 An Azure file share is protected with **vault-tier backup** (vaulted backup). A ransomware attack requires restoring the file share. Which restore operation is supported from vault-tier recovery points?
 
 - A. File-level recovery to the original file share
-- B. Full share recovery to the original location (original location restore)
+- B. Full share recovery to the original location or an alternate location
 - C. Full share recovery to an **alternate** storage account only
 - D. Incremental recovery to any location
 
-**Answer: C**
+**Answer: B**
 
-**Explanation:** Vaulted backup for Azure Files currently supports only **full share recovery to an alternate location**. Original location restore (OLR) and file-level recovery are not supported from vault-tier recovery points.
+**Explanation:** Per the Microsoft Learn support matrix, Vault-Standard supports **full share restore to the original or an alternate location**. **File-level recovery is not supported** on the vault tier.
 
 ---
 

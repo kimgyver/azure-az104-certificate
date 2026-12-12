@@ -387,7 +387,7 @@ Storage Account에 **Blob 버전 관리**와 **Blob 일시 삭제**(14일 보존
 
 ### 문제 26
 
-Storage Account에 Subnet1에서 Microsoft.Storage 서비스 엔드포인트가 활성화되어 있습니다. Storage Account 방화벽에 Subnet1에 대한 VNet 규칙을 추가했습니다. 구성 후에도 Subnet1의 VM1이 Storage Account에 액세스할 수 없습니다. 가장 가능성 높은 누락 단계는 무엇입니까?
+Storage Account 방화벽에 Subnet1에 대한 VNet 규칙을 추가했습니다. 구성 후에도 Subnet1의 VM1이 Storage Account에 액세스할 수 없습니다. 가장 가능성 높은 누락 단계는 무엇입니까?
 
 - A. VM의 관리 ID에 Storage Blob Data Contributor 역할을 할당한다
 - B. Subnet1에서 Microsoft.Storage 서비스 엔드포인트를 활성화한다
@@ -396,7 +396,7 @@ Storage Account에 Subnet1에서 Microsoft.Storage 서비스 엔드포인트가 
 
 **정답: B**
 
-**해설:** Storage Account 방화벽에 VNet 규칙을 추가하려면 해당 서브넷에서 **Microsoft.Storage 서비스 엔드포인트**가 활성화되어 있어야 합니다. 서브넷에 서비스 엔드포인트가 활성화되지 않으면 VNet 규칙이 효과가 없고 서브넷의 트래픽은 여전히 공용 IP에서 오는 것으로 처리됩니다. 서비스 엔드포인트는 방화벽 규칙이 적용되기 전에 서브넷에서 명시적으로 활성화해야 합니다.
+**해설:** 스토리지 방화벽의 VNet 규칙이 먹히려면 해당 서브넷에 **Microsoft.Storage 서비스 엔드포인트**가 먼저 켜져 있어야 합니다. 엔드포인트가 없으면 VNet 규칙이 효과가 없고, 트래픽이 공인 IP에서 온 것처럼 처리되어 막힐 수 있습니다.
 
 ---
 

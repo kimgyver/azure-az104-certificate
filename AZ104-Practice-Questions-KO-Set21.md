@@ -430,16 +430,16 @@ VM이 East US 기본 지역에서 West US 보조 지역으로 Azure Site Recover
 
 ### 문제 29
 
-Azure Key Vault에 암호화 키가 포함되어 있습니다. 키에 대한 교체 알림(rotation reminder)을 구성하려 하지만 포털에서 해당 옵션이 회색으로 표시됩니다. 가장 가능성 있는 원인은 무엇입니까?
+Azure Key Vault에 암호화 키가 포함되어 있습니다. 키에 대한 교체 알림(만료 임박 알림 / expiry 기준 옵션)을 구성하려 하지만 포털에서 해당 옵션이 회색으로 표시됩니다. 가장 가능성 있는 원인은 무엇입니까?
 
 - A. 키에 만료 날짜가 설정되지 않음
 - B. 키의 생성 시간(keyCreationTime) 속성이 설정되지 않음
 - C. Key Vault에 일시 삭제가 활성화되지 않음
 - D. 사용자에게 Key Vault Contributor 역할이 없음
 
-**정답: B**
+**정답: A**
 
-**해설:** Azure Key Vault 키 교체 알림은 키의 생성 시간(keyCreationTime 속성)을 사용하여 상대적 교체 간격을 계산합니다. 키에 keyCreationTime 속성이 설정되지 않은 경우 포털에서 교체 알림 구성 옵션을 사용할 수 없습니다(회색으로 표시). 키에 keyCreationTime 속성을 설정하면 생성 이후 경과 시간을 기반으로 한 알림 기능이 있는 교체 정책 구성이 가능합니다.
+**해설:** Key Vault에서 **만료 전 자동 갱신**이나 **만료 임박 알림** 옵션은 키에 **만료 날짜(Expiration Date)** 가 있어야 사용할 수 있습니다. 만료 날짜가 없으면 포털에서 해당 옵션이 비활성(회색)으로 보입니다. `keyCreationTime`은 스토리지 계정 액세스 키 만료 정책에서 쓰는 개념이며, 이 Key Vault 시나리오의 원인이 아닙니다.
 
 ---
 

@@ -73,25 +73,20 @@ Entra 동적 그룹 규칙에서 부서가 Sales, Marketing, Finance인 사용�
 ### 문제 5
 Azure Backup으로 Azure Files **Vault-Standard** 복구 계층을 씁니다. 이 계층에서 지원하는 복원 방식은?
 
-- A. Full share → alternate location만
+- A. Full share → original 또는 alternate (item-level 불가)
 - B. Item-level → original location
 - C. Full + item-level 어디든
-- D. Full share → original location
+- D. Full share → alternate location만
 
 **도메인:** Monitor and maintain Azure resources
 
 **정답:** A
 
-**해설:** Vault-Standard 계층(볼트에 저장된 복구 지점)은 **전체 파일 공유를 대체 위치로만** 복원할 수 있습니다. 파일 단위 복구는 지원하지 않습니다.
+**해설:** Microsoft Learn 지원 매트릭스 기준, Vault-Standard는 **전체 공유 복원**을 **원본 위치 또는 대체 위치**로 지원합니다. **파일 단위(item-level) 복구는 지원하지 않습니다.**
 
-- **Recovery Services 볼트와 계층의 차이:** 같은 볼트 안에서도 Azure Files 백업은 **스냅샷 계층**과 **Vault-Standard 계층**으로 나뉩니다. 파일 단위 복구(Item-level recovery)는 **스냅샷 계층**에서만 가능합니다. Vault-Standard에는 이 기능이 없습니다.
-- **스냅샷 계층:** 복구 지점이 파일 공유 바로 옆(같은 스토리지 계정)에 있어서 빠르고 쉽게 복구할 수 있습니다. 전체 공유뿐 아니라 파일·폴더 단위 복구도 원본 위치와 대체 위치 모두 가능합니다.
-- **Vault-Standard 계층:** 복사본이 볼트에 저장되어 있어서 데이터를 볼트에서 다시 가져와야 합니다. 그래서 복구 과정이 더 깁니다. 전체 공유 복원만 가능하며, **볼트에 있는 복구 지점은 대체 위치로만** 복원합니다. 원본 위치로 복원하려면 스냅샷 복구 지점을 골라야 합니다.
-- **보기별 정리:**
-  - A: 정답입니다. 볼트에 저장된 복구 지점은 대체 위치로만 전체 공유를 복원합니다.
-  - B: 파일 단위 복구가 Vault-Standard에서 안 되므로 틀립니다.
-  - C: 파일 단위 복구가 안 되므로 틀립니다.
-  - D: 원본 위치 복원은 스냅샷 복구 지점이 있어야 하므로, Vault-Standard 복구 지점만으로는 맞지 않습니다.
+- **스냅샷 계층:** 파일 공유 옆에 스냅샷이 있어 빠르고, 전체 공유·파일 단위 복구가 원본/대체 위치 모두 가능합니다.
+- **Vault-Standard 계층:** 복사본이 볼트에 있어 복구가 더 깁니다. 전체 공유만 복원하며 item-level은 없습니다.
+- **보기별 정리:** B·C는 item-level이 없어 틀립니다. D(대체만)는 지원 매트릭스와 맞지 않습니다.
 
 ---
 

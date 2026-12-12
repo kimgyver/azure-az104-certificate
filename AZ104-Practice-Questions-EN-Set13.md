@@ -361,7 +361,7 @@ A storage account has both **blob versioning** and **blob soft delete** (14-day 
 ---
 
 ### Q26
-You have a storage account named `storage1` with the Microsoft.Storage service endpoint enabled on Subnet1. You add a VNet rule for Subnet1 in the storage account firewall. After configuring this, VM1 on Subnet1 still cannot access the storage account. What is the most likely missing step?
+You add a VNet rule for Subnet1 in the storage account firewall. After configuring this, VM1 on Subnet1 still cannot access the storage account. What is the most likely missing step?
 
 - A. Assign the Storage Blob Data Contributor role to the VM's managed identity
 - B. Enable the Microsoft.Storage service endpoint on Subnet1
@@ -370,7 +370,7 @@ You have a storage account named `storage1` with the Microsoft.Storage service e
 
 **Answer: B**
 
-**Explanation:** Adding a VNet rule to the storage account firewall requires the **Microsoft.Storage service endpoint** to be enabled on the specific subnet. Without the service endpoint enabled on the subnet, the VNet rule has no effect and traffic from the subnet is still treated as coming from a public IP. The service endpoint must be explicitly enabled on the subnet before the firewall rule takes effect.
+**Explanation:** A storage firewall VNet rule works only if the **Microsoft.Storage service endpoint** is enabled on that subnet first. Without it, the VNet rule has no effect and traffic may still be treated as coming from a public IP.
 
 ---
 

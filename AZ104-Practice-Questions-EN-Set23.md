@@ -238,9 +238,9 @@ You use Azure Backup for Azure Files. You configure a vaulted backup policy (vau
 - C. Item-level restore (individual file/folder) only
 - D. Full share restore to original location or alternate location
 
-**Answer: B**
+**Answer: D**
 
-**Explanation:** Azure Files vaulted backup has important restore limitations compared to operational backup. Vaulted backup only supports full share restore to an alternate location — you cannot restore to the original location (no Original Location Restore), and you cannot restore individual files or folders (no item-level restore). If item-level restore or original location restore is needed, use Azure Files operational backup (snapshot-based) instead, which supports all restore options including individual file/folder restoration.
+**Explanation:** Per the Microsoft Learn support matrix, Vault-Standard supports **full share restore to the original or an alternate location**. **Item-level (file/folder) recovery is not supported** on the vault tier. Use snapshot-tier (operational) backup when you need item-level restore.
 
 ---
 

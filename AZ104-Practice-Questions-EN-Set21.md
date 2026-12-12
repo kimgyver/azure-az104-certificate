@@ -401,16 +401,16 @@ You configure diagnostic settings for Azure Storage accounts to send resource lo
 ---
 
 ### Q29
-You have an Azure Key Vault that contains encryption keys. You attempt to configure a rotation reminder for a key but the rotation reminder option appears grayed out. What is the most likely reason?
+You have an Azure Key Vault that contains encryption keys. You attempt to configure a near-expiry rotation reminder for a key, but that option appears grayed out. What is the most likely reason?
 
 - A. The key does not have an expiration date set
 - B. The key's creation time (keyCreationTime) attribute is not set
 - C. The Key Vault does not have soft delete enabled
 - D. The user does not have Key Vault Contributor role
 
-**Answer: B**
+**Answer: A**
 
-**Explanation:** Azure Key Vault key rotation reminders rely on the key's creation time (keyCreationTime attribute) to calculate relative rotation intervals. If the keyCreationTime property is not set on the key, the rotation reminder configuration option will be unavailable (grayed out) in the portal. Setting the keyCreationTime attribute on the key allows the rotation policy to be configured with reminder notifications based on elapsed time since key creation.
+**Explanation:** In Key Vault, options such as **Automatically renew at a given time before expiry** and near-expiry notifications require an **Expiration Date** on the key. Without an expiration date, those portal options stay grayed out. `keyCreationTime` is used for storage account access-key expiration policies, not this Key Vault scenario.
 
 ---
 

@@ -61,7 +61,7 @@ You configure an AKS cluster with a Spot node pool. The eviction policy is set t
 ---
 
 ### Q5
-A storage account contains 500 GB of blob data in the Archive access tier. The data was moved to Archive 45 days ago. You need to make the data available for immediate read access at minimum cost. Which rehydration approach should you use?
+A storage account contains 500 GB of blob data in the Archive access tier. The data was moved to Archive 45 days ago. You need to make the data available for read access **as quickly as possible**. Which rehydration approach should you use?
 
 - A. Copy the blob to a Cool tier storage account using standard priority
 - B. Set the blob tier to Cool using standard priority
@@ -70,7 +70,7 @@ A storage account contains 500 GB of blob data in the Archive access tier. The d
 
 **Answer: D**
 
-**Explanation:** High priority rehydration to Hot tier is the fastest method — objects under 10 GB typically complete within 1 hour. Standard priority can take up to 15 hours. Hot tier enables immediate read access once rehydration completes. While early deletion fees apply (45 days < 180-day minimum), the need for immediate access makes high priority the correct choice.
+**Explanation:** When speed is the priority, use **high-priority** rehydration. Objects under 10 GB typically complete within about 1 hour; standard priority can take up to about 15 hours. (Note: changing tier within 180 days may incur early deletion charges; cost-focused scenarios may prefer Copy Blob. This question asks for speed.)
 
 ---
 
@@ -82,9 +82,9 @@ You have an Azure SQL Database in the Basic service tier using the DTU purchasin
 - C. 90 days
 - D. 35 days
 
-**Answer: D**
+**Answer: A**
 
-**Explanation:** Azure SQL Database PITR backup retention can be configured from 1 to 35 days for all DTU-based service tiers (Basic, Standard, Premium). 90 or 180 days apply to long-term retention (LTR) policies or Azure SQL Managed Instance — not standard PITR on DTU tiers.
+**Explanation:** For the Basic tier, PITR retention is **1–7 days** (maximum **7 days**). Standard and Premium (DTU) and most vCore tiers support up to **35 days**. Option D (35 days) is the trap for non-Basic tiers. 90 days is not a PITR maximum; long-term retention (LTR) can go up to 10 years.
 
 ---
 
@@ -303,16 +303,16 @@ You have an Azure subscription with a budget configured. You need to automatical
 ---
 
 ### Q22
-You have an Azure Firewall policy (ParentPolicy) with threat intelligence mode set to **Alert**. You create a child firewall policy (ChildPolicy) that inherits from ParentPolicy. Which threat intelligence mode values are valid for ChildPolicy?
+You have an Azure Firewall policy (ParentPolicy) with threat intelligence mode set to **Alert**. A child firewall policy (ChildPolicy) inherits from ParentPolicy. To **block** malicious IP and domain traffic on ChildPolicy, which threat intelligence mode must you set?
 
-- A. Off, Alert, or Alert and deny — all three are available on child policies
-- B. Off only — child policies must disable inherited settings
-- C. Alert and deny only
-- D. Alert only
+- A. Alert (same as parent)
+- B. Off
+- C. Alert and deny
+- D. Off, Alert, or Alert and deny freely
 
 **Answer: C**
 
-**Explanation:** When a child policy inherits from a parent policy, the threat intelligence mode must be configured with the same or a stricter value than the parent. Since the parent is set to Alert, the child can be set to Alert (same) or Alert and deny (stricter). Setting it to Off (less restrictive than Alert) is not allowed on a child policy.
+**Explanation:** A child policy may only use a threat intelligence mode that is the same as or stricter than the parent. With parent Alert, the child may use Alert or Alert and deny; Off is not allowed. To **block** traffic you must use Alert and deny. Alert only generates alerts and does not deny.
 
 ---
 
