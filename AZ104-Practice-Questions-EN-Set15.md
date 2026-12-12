@@ -112,10 +112,12 @@ You are an Azure administrator with the Contributor role on subscription Sub1. S
 
 **Answer: C**
 
-**Explanation:** Because Owner on Sub1 is **inherited** from MG-Finance, you can move the subscription only to a target management group where you also have **Owner**. You have Owner on MG-IT, so the move is allowed. If you had only Contributor on the target, the move would be blocked because you would lose Owner after leaving MG-Finance.
+**Explanation:** To move a subscription, you need **Owner somewhere**. In this question Owner is **inherited** from MG-Finance, so the target MG (MG-IT) must also have **Owner**. You have Owner on MG-IT, so the move is allowed.
 
-- **Rule:** Direct Owner on the subscription → Contributor on the target MG is enough. Inherited Owner → Owner is required on the target MG.
-- **Source MG:** Write access is enough (Owner, Contributor, or Management Group Contributor). Owner is not strictly required on the source MG.
+- **Rule:**
+  - Owner is **assigned directly on the subscription** → Contributor on the target MG is enough.
+  - Owner is **only inherited from the source MG** → Owner is also required on the target MG (because inheritance is lost after the move).
+- **Source MG:** Write access is enough (Owner, Contributor, or Management Group Contributor). Owner is not required on the source MG.
 - **A:** Inherited Owner is valid; inheritance alone does not block the move.
 - **B:** In this inherited-Owner case the target needs Owner, not Contributor.
 - **D:** Global Administrator is not required for MG moves.

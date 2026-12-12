@@ -112,12 +112,14 @@ Sales, Marketing, Finance 부서 사용자를 포함하는 동적 멤버십 규�
 
 **정답: C**
 
-**해설:** Owner를 MG-Finance에서 **상속**받았으므로, 대상 MG(MG-IT)에서도 **Owner**여야 이동할 수 있습니다. MG-IT에 Owner가 있으므로 이동할 수 있습니다. 이동하면 MG-Finance의 상속이 끊기기 때문에, 대상에 Contributor만 있으면 Owner를 잃게 되어 이동이 허용되지 않습니다.
+**해설:** 구독을 옮기려면 **어딘가에 Owner가 있어야** 합니다. 이 문제는 Owner가 MG-Finance에서 **상속**된 경우라서, 대상 MG(MG-IT)에도 **Owner**가 있어야 합니다. MG-IT에 Owner가 있으므로 이동할 수 있습니다.
 
-- **규칙 요약:** 구독 Owner가 **직접 할당**이면 대상 MG에서 Contributor만 있어도 됩니다. Owner가 **상속**이면 대상 MG에서도 Owner여야 합니다.
-- **원본 MG:** Owner가 필수는 아닙니다. 쓰기 권한(Owner, Contributor, Management Group Contributor 중 하나)이면 됩니다. 이 문제에서는 상속 Owner로 이미 충족됩니다.
+- **규칙 요약:**
+  - Owner가 **구독에 직접** 있으면 → 대상 MG는 **Contributor**여도 됩니다.
+  - Owner가 **원본 MG 상속**뿐이면 → 대상 MG에도 **Owner**가 있어야 합니다. (이동하면 상속이 끊겨 Owner를 잃기 때문)
+- **원본 MG:** Owner 필수는 아닙니다. 쓰기 권한(Owner, Contributor, Management Group Contributor 중 하나)이면 됩니다.
 - **A:** 상속된 Owner도 유효합니다. 상속이라서 못 옮기는 것이 아닙니다.
-- **B:** 이 상황(상속 Owner)에서는 대상에 Contributor가 아니라 Owner가 필요합니다. 보기 내용도 틀립니다.
+- **B:** 이 상황(상속 Owner)에서는 대상에 Contributor가 아니라 Owner가 필요합니다.
 - **D:** 글로벌 관리자만 이동할 수 있는 것이 아닙니다.
 
 ---
