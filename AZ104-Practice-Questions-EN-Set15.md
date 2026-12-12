@@ -103,16 +103,22 @@ You are creating a dynamic membership rule to include users from the Sales, Mark
 
 ### Q7
 
-You are an Azure administrator with the Contributor role on subscription Sub1. Sub1 is under management group MG-Finance, where you have an inherited Owner role on the subscription. You need to move Sub1 to MG-IT, where you have an explicit Owner role. Can you perform this move?
+You are an Azure administrator with the Contributor role on subscription Sub1. Sub1 is under management group MG-Finance, where you have an **inherited Owner** role on the subscription. You need to move Sub1 to MG-IT, where you have an **explicit Owner** role. Can you perform this move?
 
 - A. No, because your Owner role on Sub1 is inherited, not explicit
 - B. No, because you need the Contributor role on the target management group
-- C. Yes, because you have Owner on MG-IT and sufficient rights on the source group
+- C. Yes, because you have Owner on MG-IT and sufficient rights on the source side
 - D. No, because only Global Administrators can move subscriptions between management groups
 
 **Answer: C**
 
-**Explanation:** To move a subscription between management groups, you need Owner or equivalent permissions on the target management group. You have an explicit Owner role on MG-IT, which satisfies the target requirement. The inherited Owner on Sub1 from MG-Finance provides sufficient source access. Inherited roles are valid Azure RBAC roles and count the same as explicitly assigned roles for this purpose.
+**Explanation:** Because Owner on Sub1 is **inherited** from MG-Finance, you can move the subscription only to a target management group where you also have **Owner**. You have Owner on MG-IT, so the move is allowed. If you had only Contributor on the target, the move would be blocked because you would lose Owner after leaving MG-Finance.
+
+- **Rule:** Direct Owner on the subscription → Contributor on the target MG is enough. Inherited Owner → Owner is required on the target MG.
+- **Source MG:** Write access is enough (Owner, Contributor, or Management Group Contributor). Owner is not strictly required on the source MG.
+- **A:** Inherited Owner is valid; inheritance alone does not block the move.
+- **B:** In this inherited-Owner case the target needs Owner, not Contributor.
+- **D:** Global Administrator is not required for MG moves.
 
 ---
 

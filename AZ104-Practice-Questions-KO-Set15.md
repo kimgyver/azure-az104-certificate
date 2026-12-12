@@ -103,16 +103,22 @@ Sales, Marketing, Finance 부서 사용자를 포함하는 동적 멤버십 규�
 
 ### 문제 7
 
-귀하는 구독 Sub1에 대해 Contributor 역할을 가진 Azure 관리자입니다. Sub1은 현재 관리 그룹 MG-Finance 아래에 있으며, 이 그룹에서 구독에 대한 상속된 Owner 역할을 가지고 있습니다. Sub1을 명시적 Owner 역할을 가진 MG-IT로 이동해야 합니다. 이 이동을 수행할 수 있습니까?
+귀하는 구독 Sub1에 대해 Contributor 역할을 가진 Azure 관리자입니다. Sub1은 현재 관리 그룹 MG-Finance 아래에 있으며, 이 그룹에서 구독에 대한 **상속된 Owner** 역할을 가지고 있습니다. Sub1을 **명시적 Owner** 역할을 가진 MG-IT로 이동해야 합니다. 이 이동을 수행할 수 있습니까?
 
 - A. 아니요 — Sub1에 대한 Owner 역할이 상속된 것이지 명시적이지 않기 때문
 - B. 아니요 — 대상 관리 그룹에 Contributor 역할이 필요하기 때문
-- C. 예 — MG-IT에 Owner 권한이 있고 원본 그룹에 충분한 권한이 있기 때문
+- C. 예 — MG-IT에 Owner 권한이 있고 원본 쪽에도 충분한 권한이 있기 때문
 - D. 아니요 — 글로벌 관리자만 구독을 관리 그룹 간에 이동할 수 있기 때문
 
 **정답: C**
 
-**해설:** 구독을 관리 그룹 간에 이동하려면 대상 관리 그룹에 Owner 또는 동등한 권한이 필요합니다. MG-IT에 명시적 Owner 역할이 있으므로 대상 요구 사항이 충족됩니다. MG-Finance에서 Sub1에 대한 상속된 Owner는 충분한 원본 접근 권한을 제공합니다. 상속된 역할은 명시적으로 할당된 역할과 동일하게 유효한 Azure RBAC 역할입니다.
+**해설:** Owner를 MG-Finance에서 **상속**받았으므로, 대상 MG(MG-IT)에서도 **Owner**여야 이동할 수 있습니다. MG-IT에 Owner가 있으므로 이동할 수 있습니다. 이동하면 MG-Finance의 상속이 끊기기 때문에, 대상에 Contributor만 있으면 Owner를 잃게 되어 이동이 허용되지 않습니다.
+
+- **규칙 요약:** 구독 Owner가 **직접 할당**이면 대상 MG에서 Contributor만 있어도 됩니다. Owner가 **상속**이면 대상 MG에서도 Owner여야 합니다.
+- **원본 MG:** Owner가 필수는 아닙니다. 쓰기 권한(Owner, Contributor, Management Group Contributor 중 하나)이면 됩니다. 이 문제에서는 상속 Owner로 이미 충족됩니다.
+- **A:** 상속된 Owner도 유효합니다. 상속이라서 못 옮기는 것이 아닙니다.
+- **B:** 이 상황(상속 Owner)에서는 대상에 Contributor가 아니라 Owner가 필요합니다. 보기 내용도 틀립니다.
+- **D:** 글로벌 관리자만 이동할 수 있는 것이 아닙니다.
 
 ---
 

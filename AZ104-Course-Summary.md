@@ -2485,7 +2485,7 @@
 - **동적 디바이스 그룹**: 동적 디바이스 멤버십은 보안 그룹만 지원 — Microsoft 365 그룹은 불가
 - **동적 그룹 라이선스**: 동적 그룹의 각 고유 멤버에게 Microsoft Entra ID Premium P1 필요
 - **동적 규칙 `-in` 연산자**: 동일 속성의 여러 OR 조건에 가장 효율적 (예: `user.department -in ["Sales","Marketing"]`)
-- **관리 그룹 구독 이동**: 상속된 Owner도 유효한 권한; 대상 관리 그룹에 Owner 역할 필요
+- **관리 그룹 구독 이동**: Owner가 원본 MG에서 **상속**이면 대상 MG에도 Owner 필요(Contributor만으로는 불가). Owner가 구독에 **직접 할당**이면 대상 MG는 Contributor/MG Contributor도 가능. 원본 MG는 쓰기 권한이면 됨(Owner 필수 아님)
 
 #### Azure Policy 및 거버넌스
 - **`notScopes` 속성**: 별도 리소스 없이 특정 범위를 정책 평가에서 영구 제외 (Policy Exemption과 달리)
