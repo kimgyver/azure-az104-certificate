@@ -913,9 +913,11 @@ VNet 시스템 경로 10.0.0.0/16, UDR 10.0.0.0/24 → Virtual appliance, BGP 10
 
 **정답:** D
 
-**해설:** Owner를 MG-Finance에서 **상속**받았으므로, 대상 MG(MG-IT)에서도 **Owner**여야 이동할 수 있습니다. 이동하면 MG-Finance의 상속이 끊기기 때문에, MG-IT에서 Owner가 없으면 Owner 권한을 잃습니다.
+**해설:** 구독을 옮기려면 **어딘가에 Owner가 있어야** 합니다. Owner를 MG-Finance에서 **상속**받았으므로, 대상 MG(MG-IT)에도 **Owner**가 있어야 합니다.
 
-- **참고:** Owner가 구독에 **직접 할당**되어 있었다면, 대상 MG에서 Contributor만 있어도 이동할 수 있고 Owner도 유지됩니다.
+- **규칙 요약:**
+  - Owner가 **구독에 직접** 있으면 → 대상 MG는 **Contributor**여도 됩니다.
+  - Owner가 **원본 MG 상속**뿐이면 → 대상 MG에도 **Owner**가 있어야 합니다. (이동하면 상속이 끊김)
 - **A:** Contributor만 있으면 이동 후 Owner를 잃으므로 틀립니다.
 - **B:** 대상 MG에 대한 권한도 필요하므로 틀립니다.
 - **C:** MG-IT가 루트일 필요는 없으므로 틀립니다.

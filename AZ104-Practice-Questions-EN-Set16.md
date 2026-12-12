@@ -175,16 +175,20 @@ An organisation uses **Microsoft Entra ID Free**. An administrator wants to crea
 ## 3) Storage, SAS, and Lifecycle
 
 ### Q13
-An Azure file share is protected with **vault-tier backup** (vaulted backup). A ransomware attack requires restoring the file share. Which restore operation is supported from vault-tier recovery points?
+An Azure file share is protected with **vault-tier backup** (vaulted backup). A ransomware attack requires restoring the file share. Which restore operation is supported from **vault-tier recovery points**?
 
 - A. File-level recovery to the original file share
 - B. Full share recovery to the original location or an alternate location
 - C. Full share recovery to an **alternate** storage account only
 - D. Incremental recovery to any location
 
-**Answer: B**
+**Answer: C**
 
-**Explanation:** Per the Microsoft Learn support matrix, Vault-Standard supports **full share restore to the original or an alternate location**. **File-level recovery is not supported** on the vault tier.
+**Explanation:** From a **vault-tier recovery point**, Azure Backup supports **full share restore to an alternate location**. File-level recovery is not supported on the vault tier.
+
+- **Original location restore** requires a recovery point that still has a **snapshot** (Snapshot or Snapshot and Vault). If the snapshot is missing, original-location restore fails.
+- **Vault-only recovery points** therefore restore the full share to an **alternate location**. That matches ransomware scenarios where local snapshots are gone.
+- Option B matches the broader support-matrix wording for the Vault-Standard feature when snapshot RPs are available; this question asks specifically about **vault-tier recovery points**, so C is correct.
 
 ---
 
